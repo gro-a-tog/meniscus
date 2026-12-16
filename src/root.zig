@@ -28,5 +28,5 @@ pub fn embed(comptime path: []const u8) [:0]const u8 {
 
 test embed {
     const std = @import("std");
-    try std.testing.expect(std.mem.indexOf(u8, embed(entry), "@import \"tokens.css\";") != null);
+    try std.testing.expect(std.mem.find(u8, embed(entry), "@import \"tokens.css\";") != null);
 }
