@@ -11,9 +11,11 @@ the rules the code cannot tell you.
 
 Meniscus is a design language at
 `https://github.com/retblast/rshell/tree/main/docs/design/meniscus`, a
-working draft. That repository has no license file, so this repository is
-never pushed or published until the owner settles under what terms its
-values may ship. The README says so.
+working draft. The owner said on 2026-12-16 that Meniscus is fine to use.
+The owner's mockup `/home/wizard/rcode-rterm.html`, "rcodE & rterm ·
+Meniscus", is newer than the rshell documents, and where the two differ it
+wins: take its materials, tokens, controls and motion, not the layout of
+its editor and terminal.
 
 ## Standard CSS, drawn by zui's engine
 

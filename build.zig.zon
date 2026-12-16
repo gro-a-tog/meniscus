@@ -1,0 +1,16 @@
+.{
+    .name = .meniscus,
+    .version = "0.0.0",
+    .fingerprint = 0xf9c1a56987beb2c5, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.18.0-dev.1829+2d368e17e",
+    .dependencies = .{
+        // zui beside this repository, for the test of the sheets alone.
+        .zui = .{ .path = "../zui", .lazy = true },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "README.md",
+    },
+}

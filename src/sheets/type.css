@@ -1,0 +1,71 @@
+/* Meniscus's type, as the mockup sets it: the UI face at 14 px on a line
+   of 1.45 with tabular figures, 12 px for what is quiet, and weight 600
+   for controls and what is selected. Section 5.2 says the rest: weight
+   marks state, and bold means active or selected. */
+
+.type-ui {
+  font-family: var(--font-ui);
+  font-size: var(--type-body);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-page-title {
+  font-size: var(--type-page-title);
+  font-weight: bold;
+}
+
+.type-title {
+  font-size: var(--type-title);
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+
+.type-body {
+  font-size: var(--type-body);
+}
+
+.type-small {
+  font-size: var(--type-small);
+}
+
+.type-caption {
+  font-size: var(--type-caption);
+}
+
+.type-micro {
+  font-size: var(--type-micro);
+}
+
+/* A label over a section of a list. */
+.type-section {
+  font-size: var(--type-caption);
+  font-weight: var(--weight-control);
+  color: var(--ink-secondary);
+}
+
+.type-code {
+  font-family: var(--font-code);
+  font-size: var(--type-code);
+  line-height: 1.66;
+}
+
+.type-secondary {
+  color: var(--ink-secondary);
+}
+
+.type-tertiary {
+  color: var(--ink-tertiary);
+}
+
+.type-accent {
+  color: var(--accent-ink);
+}
+
+.type-danger {
+  color: var(--danger);
+}
+
+.type-strong {
+  font-weight: var(--weight-control);
+}

@@ -1,0 +1,278 @@
+/* Meniscus's controls, as the mockup draws them where it draws them and
+   as sections 3, 4 and 7 of the document say otherwise: the droplet for
+   the one main action, the tool for every other control, the field of
+   paper, the segmented control, chips, menu items, list rows whose
+   selection lifts, counts, and avatars. */
+
+/* 4 The droplet: a tone of the accent with a shine where the light falls,
+   ink of the accent, and a soft shadow. Its glint brightens on hover. */
+.droplet {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 5px 14px;
+  border-radius: var(--radius-button);
+  font-weight: var(--weight-control);
+  color: var(--accent-ink);
+  background-color: var(--droplet-tone);
+  background-image: radial-gradient(ellipse at 32% 7%, var(--droplet-shine), transparent 70%);
+  box-shadow: var(--droplet-shadow);
+  cursor: pointer;
+}
+
+.droplet:hover {
+  background-image:
+    radial-gradient(ellipse at 32% 7%, var(--droplet-glint), transparent 45%),
+    radial-gradient(ellipse at 32% 7%, var(--droplet-shine), transparent 70%);
+}
+
+/* 4.2 Tones. */
+.droplet.danger {
+  --droplet-tone: var(--danger-tone);
+  color: var(--danger-ink);
+}
+
+.droplet.neutral {
+  --droplet-tone: #edf1f5;
+  color: var(--ink);
+}
+
+/* 4.2 Sizes: L 40 with at least 128 across, and the circle. */
+.droplet.large {
+  min-height: 40px;
+  min-width: 128px;
+}
+
+.droplet.circle {
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border-radius: 999px;
+}
+
+/* 4.2 Disabled: half opacity, no shine. */
+.droplet:disabled {
+  opacity: 0.5;
+  background-image: none;
+  cursor: default;
+}
+
+/* 8 Focus: a 2 px ring of the accent, 3 px out. */
+.droplet:focus-visible,
+.tool:focus-visible,
+.chip:focus-visible,
+.row:focus-visible,
+.menu-item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* 7 The tool: every secondary action and icon button on glass, with no
+   fill until hover. A tool that is on, or a well, keeps a pale face. */
+.tool {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 34px;
+  min-height: 30px;
+  padding: 5px 9px;
+  border-radius: var(--radius-button);
+  font-weight: var(--weight-control);
+  color: inherit;
+  cursor: pointer;
+}
+
+.tool:hover {
+  background-color: var(--tool-hover);
+}
+
+.tool:active {
+  background-color: var(--tool-active);
+}
+
+.tool.on,
+.tool.well {
+  background-color: var(--tool-on);
+}
+
+.tool.icon {
+  min-width: 30px;
+  padding: 6px;
+}
+
+.tool.destructive {
+  color: var(--danger);
+}
+
+/* A tool on paper needs an edge, not transparency (components sheet,
+   "on paper"). */
+.paper .tool.edged,
+.tool.edged {
+  border: 1px solid var(--line);
+  background-color: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+/* 7 The text input: opaque paper with a shallow inset shadow, r 11; a
+   soft halo of the accent on focus. */
+.field {
+  min-height: var(--target);
+  border-radius: var(--radius-field);
+  border: 1px solid transparent;
+  background-color: var(--paper);
+  color: var(--ink-strong);
+  caret-color: var(--ink-strong);
+  box-shadow: inset 0 1px 3px #18283520;
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+.field.invalid {
+  border-color: var(--danger);
+}
+
+/* 7.1 The segmented control: a pale track, and the chosen segment as a
+   face of paper. */
+.segments {
+  flex-direction: row;
+  padding: 4px;
+  border-radius: var(--radius-group);
+  background-color: #ffffff38;
+}
+
+.segment {
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--radius-button);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-control);
+  cursor: pointer;
+}
+
+.segment.on {
+  background-color: #fffefcde;
+  color: var(--accent-ink);
+  box-shadow: var(--shadow);
+}
+
+/* 3 A chip, r 8. */
+.chip {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 24px;
+  padding: 2px var(--space-8);
+  border-radius: var(--radius-chip);
+  background-color: var(--well);
+  font-size: var(--type-caption);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background-color: var(--tool-hover);
+}
+
+.chip.on {
+  background-color: var(--wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent-ink);
+}
+
+/* An item of a menu on frost. */
+.menu-item {
+  flex-direction: row;
+  align-items: center;
+  gap: 11px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border-radius: var(--radius-chip);
+  font-weight: var(--weight-menu);
+  cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item:focus {
+  background-color: var(--frost-hover);
+  color: var(--accent-ink);
+}
+
+.menu-item.destructive {
+  color: var(--danger);
+}
+
+.menu-separator {
+  height: 1px;
+  margin: 4px 9px;
+  background-color: var(--line);
+}
+
+/* 7 List rows on utility glass. The selection lifts as a pale face with
+   the small shadow, takes the accent's ink and goes bold, so that color
+   is never the only signal (8). */
+.row {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-chip);
+  cursor: pointer;
+}
+
+.row:hover {
+  background-color: var(--tool-hover);
+}
+
+.row.selected {
+  background-color: var(--selected);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow);
+}
+
+/* A count, as a small pill: the accent for what highlights, a well for
+   the rest. */
+.badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--space-6);
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: var(--well);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: var(--type-micro);
+  font-weight: bold;
+}
+
+.badge.highlight {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* An avatar: a circle of a tint with the initial on it, or a picture. */
+.avatar {
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.avatar.tint-0 { background-color: #357bd4; }
+.avatar.tint-1 { background-color: #2190a4; }
+.avatar.tint-2 { background-color: #24785e; }
+.avatar.tint-3 { background-color: #c88800; }
+.avatar.tint-4 { background-color: #d04c25; }
+.avatar.tint-5 { background-color: #ce4774; }
+.avatar.tint-6 { background-color: #8150bc; }
+.avatar.tint-7 { background-color: #607386; }
