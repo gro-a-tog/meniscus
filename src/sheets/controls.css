@@ -15,7 +15,7 @@
   padding: 5px 14px;
   border-radius: var(--radius-button);
   font-weight: var(--weight-control);
-  color: var(--accent-ink);
+  color: var(--droplet-ink);
   background-color: var(--droplet-tone);
   background-image: radial-gradient(ellipse at 32% 7%, var(--droplet-shine), transparent 70%);
   box-shadow: var(--droplet-shadow);
@@ -139,7 +139,7 @@
 }
 
 .field:focus-within {
-  border-color: var(--accent);
+  border-color: var(--accent-line);
   box-shadow: var(--focus-halo);
 }
 
@@ -193,7 +193,7 @@
 
 .chip.on {
   background-color: var(--wash);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-line) 45%, transparent);
   color: var(--accent-ink);
 }
 
@@ -264,7 +264,7 @@
 }
 
 .badge.highlight {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: var(--on-accent);
 }
 

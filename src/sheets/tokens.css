@@ -11,14 +11,21 @@
 
    Light is the language as drawn. Dark is this package's proposal, since
    neither source designs a dark theme (section 11.2): paper turns a warm
-   charcoal, glass tints dark, and the inks lighten until they read. */
+   charcoal, glass tints dark, and the inks lighten until they read. The
+   accent keeps its hue in dark but parts by role: what it fills turns
+   deeper and more saturated, and its rings and borders lighter, so that
+   both stand out on charcoal. */
 
 :root {
   /* The accent, which the mockup's picker sets, and what follows from it:
-     the ink of what is active and of droplets, the wash that tints glass
-     and frost, and the fill of a droplet (5.1, "derive ... from the
-     active accent"). A program that changes --accent changes them all. */
+     the fill under --on-accent, the line of a ring or a border, the ink
+     of what is active, the wash that tints glass and frost, and the tone
+     of a droplet (5.1, "derive ... from the active accent"). A program
+     that changes --accent changes them all. Light fills and draws its
+     lines with the accent itself. */
   --accent: #357bd4;
+  --accent-fill: var(--accent);
+  --accent-line: var(--accent);
   --accent-ink: color-mix(in srgb, var(--accent) 66%, #10202e);
   --wash: color-mix(in srgb, var(--accent) 14%, transparent);
   --on-accent: #ffffff;
@@ -71,6 +78,7 @@
   /* 4 The droplet: a tone of the accent with a glint where the light
      falls, at 32% across and 7% down. */
   --droplet-tone: color-mix(in srgb, var(--accent) 16%, #e5f2fb);
+  --droplet-ink: var(--accent-ink);
   --droplet-shine: #ffffff56;
   --droplet-glint: #ffffff5c;
   --droplet-shadow: 0 1px 5px #20364017;
@@ -116,9 +124,9 @@
   --weight-control: 600;
   --weight-menu: 450;
 
-  /* 8 Focus: a 2 px ring of the accent, 3 px out. */
-  --focus-ring: var(--accent);
-  --focus-halo: 0 0 8px var(--wash), 0 0 3px var(--accent);
+  /* 8 Focus: a 2 px ring of the accent's line, 3 px out. */
+  --focus-ring: var(--accent-line);
+  --focus-halo: 0 0 8px var(--wash), 0 0 3px var(--accent-line);
 
   /* 7 The dimmed glass under a dialog. */
   --scrim: rgb(36 49 64 / 30%);
@@ -134,8 +142,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    /* The picker's hue, deeper and more saturated where it fills, so that
+       white on it reads; lighter where it draws a ring or a border, so
+       that the line stands 3:1 on paper and on glass. */
+    --accent-fill: oklch(from var(--accent) calc(l - 0.08) calc(c * 1.3) h);
+    --accent-line: oklch(from var(--accent) calc(l + 0.08) c h);
     --accent-ink: color-mix(in srgb, var(--accent) 45%, #ffffff);
-    --wash: color-mix(in srgb, var(--accent) 20%, transparent);
+    --wash: color-mix(in srgb, var(--accent-fill) 24%, transparent);
     --paper: #26292d;
     --paper-tab: #1f2225;
     --paper-empty: #222428;
@@ -144,8 +157,8 @@
     --ink-secondary: #a5b1bd;
     --ink-tertiary: #7d8790;
     --line: #ffffff17;
-    --selection: rgb(53 123 212 / 38%);
-    --current-line: rgb(53 123 212 / 12%);
+    --selection: color-mix(in srgb, var(--accent-fill) 45%, transparent);
+    --current-line: color-mix(in srgb, var(--accent-fill) 12%, transparent);
     --danger: #ff7b85;
     --danger-ink: #ffb3ba;
     --danger-tone: #5a2a31;
@@ -165,9 +178,10 @@
     --frost-rim: #ffffff2e;
     --frost-shadow: 0 3px 5px #00000055, 0 14px 28px #00000066;
     --frost-dark: #0f161e;
-    --frost-hover: color-mix(in srgb, var(--accent) 30%, #ffffff14);
+    --frost-hover: color-mix(in srgb, var(--accent-fill) 35%, #ffffff14);
 
-    --droplet-tone: color-mix(in srgb, var(--accent) 38%, #1f2a36);
+    --droplet-tone: color-mix(in srgb, var(--accent-fill) 80%, #1f2a36);
+    --droplet-ink: color-mix(in srgb, var(--accent) 20%, #ffffff);
     --droplet-shine: #ffffff22;
     --droplet-glint: #ffffff2a;
     --droplet-shadow: 0 1px 5px #00000050;
