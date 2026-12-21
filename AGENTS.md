@@ -22,10 +22,9 @@ Meniscus is a product of zui's CSS engine and not a thing forced into it,
 general enough for any program to use. So the sheets here are standard CSS,
 as their specifications define it, and zui compiles them as it compiles any
 sheet. zui's code never names Meniscus. When a sheet needs something zui
-cannot draw, the gap goes into `.audit/probes/<lane>/zui-gaps.md`, under the
-lane (the branch of work) that met it, with the file of zui that shows it,
-and the maintainer decides whether zui builds the general feature. This
-repository edits nothing in zui.
+cannot draw, the gap goes to zui with the file of zui that shows it, and the
+maintainer decides whether zui builds the general feature. This repository
+edits nothing in zui.
 
 ## Zig master is the only Zig
 
@@ -47,15 +46,12 @@ them.
 ## Proof
 
 A change is done when you have run it and seen it work. A window runs only
-inside the isolated compositor of zui's `verify-zui` skill
-(`../zui/.claude/skills/verify-zui/`), never on the user's own desktop.
+inside an isolated compositor, such as zui's
+`tools/compositor/compositor.sh`, never on the user's own desktop.
 Evidence goes under `.verify/`, which git ignores.
 
 ## Commits
 
 Write the subject in the imperative and the body as whole sentences in
-active voice, saying why. Leave out AI attribution lines. The hooks in
-`.githooks/` refuse a message that breaks the last rule, and a branch, a tag
-or a message that holds a private word of the clone, one that
-`git config hooks.privateword` lists. Git runs them once `core.hooksPath`
-points at `.githooks`. The branch is `master`. Never push.
+active voice, saying why. Leave out AI attribution lines. The branch is
+`master`. Never push.
