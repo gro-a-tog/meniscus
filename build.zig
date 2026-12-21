@@ -1,8 +1,6 @@
-//! Builds the module `meniscus`, which holds the Meniscus sheets for a zui
-//! program to compile, and the step `test`, which proves that zui reads
-//! every sheet with no error. zui is a lazy dependency, fetched only for
-//! that step, so a program that takes the sheets builds none of zui's
-//! build script for them.
+//! Builds the `meniscus` module of sheets, and a `test` step that checks
+//! that zui reads every sheet without error. zui is a lazy dependency,
+//! fetched only for that step.
 
 const std = @import("std");
 

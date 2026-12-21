@@ -1,11 +1,9 @@
-//! Meniscus, a design language, as standard CSS that zui compiles: its
-//! tokens as custom properties, its materials, type, controls and motion,
-//! in light and dark. The sheets are under `sheets/`, and `meniscus.css`
-//! imports the others.
+//! Meniscus, a design language in standard CSS: tokens as custom
+//! properties, materials, type, controls and motion, in light and dark.
+//! `meniscus.css` imports the other sheets under `sheets/`.
 //!
-//! A program takes them at build time with `zui.css.imports.embed`, whose
-//! `Files` namespace hands the paths it does not hold to `embed` here, as
-//! `src/css/imports.zig` of zui writes a `Files` namespace:
+//! A program embeds them at build time with `zui.css.imports.embed`, through
+//! a `Files` namespace that passes paths under `meniscus/` to `embed`:
 //!
 //!     const Files = struct {
 //!         pub fn embed(comptime path: []const u8) [:0]const u8 {
@@ -21,7 +19,7 @@
 pub const entry = "meniscus.css";
 
 /// The text of the sheet at `path` under `sheets/`, such as `tokens.css`.
-/// A path that names no sheet is a compile error, as `@embedFile` makes it.
+/// A path that names no sheet is a compile error.
 pub fn embed(comptime path: []const u8) [:0]const u8 {
     return @embedFile("sheets/" ++ path);
 }

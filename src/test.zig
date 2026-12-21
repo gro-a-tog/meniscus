@@ -1,6 +1,5 @@
-//! Proves that zui reads every Meniscus sheet whole: a window of zui's
-//! testing backend takes the sheet, with its imports in place, and drops
-//! no rule, declaration or at-rule of it.
+//! Checks that zui reads every Meniscus sheet, imports included, without
+//! dropping a rule, declaration or at-rule.
 
 const std = @import("std");
 const zui = @import("zui");
