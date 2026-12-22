@@ -35,6 +35,16 @@ zui does. zui's `AGENTS.md`, under "Zig master is the only Zig", lists what
 remembered Zig gets wrong. Study the installed std before every write to a
 Zig file, and name the std file your code follows.
 
+## Comments
+
+Comments follow std's. A doc comment states the contract in one to three
+lines: what the declaration does or returns, who owns memory, what its
+errors mean. An inline comment says why when the code cannot: a
+specification section, a constraint of a platform or library, an
+invariant. History, dates, incidents and the paths of notes outside the
+code belong in commit messages, since a reader of the code cannot use
+them.
+
 ## Proof
 
 A change is done when you have run it and seen it work. A window runs only
