@@ -5,7 +5,11 @@
     .minimum_zig_version = "0.18.0-dev.1829+2d368e17e",
     .dependencies = .{
         // For the test of the sheets alone.
-        .zui = .{ .path = "../zui", .lazy = true },
+        .zui = .{
+            .url = "git+https://github.com/gro-a-tog/zui#a70b14a7b70c02467f28f4540813bb3c991bf162",
+            .hash = "zui-0.0.0-KHwaPD4x1gAC6SoeOP7I6k4sC3J4MYQb1xxLyIOdWQmu",
+            .lazy = true,
+        },
     },
     .paths = .{
         "build.zig",
