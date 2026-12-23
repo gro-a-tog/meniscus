@@ -9,8 +9,11 @@ A zui program compiles the sheets into itself at build time and styles its
 elements with the classes they define.
 [Akroma](https://github.com/gro-a-tog/akroma) is built with it.
 
-meniscus requires Zig master. `build.zig.zon` names the oldest compiler
-that builds it. A program that takes meniscus also needs zui, cloned beside
+meniscus follows Zig master. This version is tested with 0.18.0-dev.1936
+([x86_64 Linux](https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1936+475c4cee8.tar.xz)),
+the newest build on ziglang.org on 2026-12-22. Builds from
+0.18.0-dev.1977 on renamed `std.lang.assert`, so zui, and so meniscus, does
+not build with them yet. A program that takes meniscus also needs zui, cloned beside
 it, as [Install](#install) shows.
 
 ## Features
