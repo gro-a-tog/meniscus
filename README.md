@@ -13,8 +13,8 @@ meniscus follows Zig master. This version is tested with 0.18.0-dev.1936
 ([x86_64 Linux](https://ziglang.org/builds/zig-x86_64-linux-0.18.0-dev.1936+475c4cee8.tar.xz)),
 the newest build on ziglang.org on 2026-12-22. Builds from
 0.18.0-dev.1977 on renamed `std.lang.assert`, so zui, and so meniscus, does
-not build with them yet. A program that takes meniscus also needs zui, cloned beside
-it, as [Install](#install) shows.
+not build with them yet. A program that takes meniscus also takes zui, as
+[Install](#install) shows.
 
 ## Features
 
@@ -37,33 +37,27 @@ it, as [Install](#install) shows.
 
 ## Install
 
-meniscus takes zui by the path `../zui`, for its own test. Zig resolves
-that path in every build that takes meniscus, so meniscus cannot be fetched
-by URL. Clone zui and meniscus side by side, next to your program:
-
 ```sh
-git clone https://github.com/gro-a-tog/zui
-git clone https://github.com/gro-a-tog/meniscus
-```
-
-Then take both by path:
-
-```zig
-// build.zig.zon
-.dependencies = .{
-    .zui = .{ .path = "../zui" },
-    .meniscus = .{ .path = "../meniscus" },
-},
+zig fetch --save git+https://github.com/gro-a-tog/zui#<commit>
+zig fetch --save git+https://github.com/gro-a-tog/meniscus#<commit>
 ```
 
 ```zig
 // build.zig
+const zui = b.dependencyCanonical("zui", .{ .target = target, .optimize = optimize });
+exe.root_module.addImport("zui", zui.module("zui"));
+exe.root_module.addImport("native", zui.module("native"));
 const meniscus = b.dependency("meniscus", .{});
 exe.root_module.addImport("meniscus", meniscus.module("meniscus"));
 ```
 
-Import zui's modules as zui's README shows. The module `meniscus` imports
-nothing and links nothing. It hands your program the text of the sheets.
+meniscus takes zui too, for its own test. `dependencyCanonical` makes your
+options for zui count there as well, since Zig refuses one package with two
+sets of options. Use the commit of zui that meniscus pins in its
+`build.zig.zon`.
+
+The module `meniscus` imports nothing and links nothing. It hands your
+program the text of the sheets.
 
 ## Usage
 
@@ -161,7 +155,8 @@ and where it draws a ring or a border, it turns lighter.
 |---|---|
 | `zig build test` | Checks that the module embeds its sheets. Then it opens a window of zui's test harness with the whole sheet, in light, dark, reduced transparency and high contrast, and fails on any rule, declaration or at-rule that zui drops. The harness needs no display. |
 
-The test needs zui cloned beside this repository.
+The first run fetches zui. To test against your own checkout of it, add
+`--fork=../zui`.
 
 ## License
 
