@@ -1,7 +1,5 @@
-/* Meniscus's type, as the mockup sets it: the UI face at 14 px on a line
-   of 1.45 with tabular figures, 12 px for what is quiet, and weight 600
-   for controls and what is selected. Section 5.2 says the rest: weight
-   marks state, and bold means active or selected. */
+/* Meniscus typography: UI, serif, code, and emoji families, size scale,
+   weight roles, and ink colors. Weight marks state and selection. */
 
 .type-ui {
   font-family: var(--font-ui);
@@ -10,15 +8,43 @@
   font-variant-numeric: tabular-nums;
 }
 
+.type-serif {
+  font-family: var(--font-serif);
+}
+
+.type-emoji {
+  font-family: var(--font-emoji);
+}
+
+.type-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.type-hero {
+  font-size: var(--type-hero);
+  line-height: 1.5;
+  font-weight: var(--weight-control);
+}
+
 .type-page-title {
   font-size: var(--type-page-title);
   font-weight: bold;
+}
+
+.type-heading {
+  font-size: var(--type-heading);
+  font-weight: var(--weight-control);
 }
 
 .type-title {
   font-size: var(--type-title);
   font-weight: bold;
   letter-spacing: 0.02em;
+}
+
+.type-toast-summary {
+  font-size: var(--type-toast-summary);
+  font-weight: var(--weight-control);
 }
 
 .type-body {
@@ -37,7 +63,7 @@
   font-size: var(--type-micro);
 }
 
-/* A label over a section of a list. */
+/* Label over a section of a list. */
 .type-section {
   font-size: var(--type-caption);
   font-weight: var(--weight-control);
@@ -50,6 +76,14 @@
   line-height: 1.66;
 }
 
+.type-medium {
+  font-weight: var(--weight-medium);
+}
+
+.type-strong {
+  font-weight: var(--weight-control);
+}
+
 .type-secondary {
   color: var(--ink-secondary);
 }
@@ -58,14 +92,30 @@
   color: var(--ink-tertiary);
 }
 
+.type-glass {
+  color: var(--ink-glass);
+}
+
+.type-glass-secondary {
+  color: var(--ink-glass-secondary);
+}
+
+.type-inverse {
+  color: var(--ink-inverse);
+}
+
 .type-accent {
   color: var(--accent-ink);
 }
 
-.type-danger {
-  color: var(--danger);
+.type-success {
+  color: var(--success);
 }
 
-.type-strong {
-  font-weight: var(--weight-control);
+.type-warning {
+  color: var(--warning);
+}
+
+.type-danger {
+  color: var(--danger);
 }

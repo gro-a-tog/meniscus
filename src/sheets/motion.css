@@ -1,6 +1,5 @@
-/* Meniscus's motion (section 6, and the mockup's controls): the tokens as
-   custom properties, and the motion of the controls. Paper does not
-   animate on its own (6.1, point 7). */
+/* Motion tokens, spring curves, hover fades, projective press recesses,
+   and overlay enter/exit helpers. Paper does not animate on its own. */
 
 :root {
   --duration-micro: 90ms;
@@ -8,53 +7,403 @@
   --duration-medium: 260ms;
   --duration-large: 420ms;
   --duration-hero: 600ms;
+  --duration-reduced: 120ms;
+  --duration-popover-open: 260ms;
+  --duration-popover-close: 150ms;
+  --duration-drag-slide: 180ms;
+  --duration-drag-settle: 550ms;
+  --duration-tooltip-fade: 90ms;
+  --duration-tooltip-delay: 450ms;
+  --duration-dock-reveal: 120ms;
+  --duration-dock-hide: 250ms;
+
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
-  /* s(u) = 1 + (k+1)(u-1)^3 + k(u-1)^2 with k = 1.1, drawn exactly. */
   --ease-out-overshoot: cubic-bezier(0.3333, 1.3667, 0.6667, 1);
-  /* The segmented control's slide, as the mockup moves it. */
+  --ease-out-overshoot-soft: cubic-bezier(0.3333, 1.2667, 0.6667, 1);
   --ease-slide: cubic-bezier(0.25, 0.85, 0.25, 1);
-  /* 6.2 The spring of a press's release: 13 rad/s, damped by 5.5 a
-     second, as spring(1 199.25 11 5.5) names it. */
+
+  /* Critically damped press recess (omega 40, zeta 1.0, zero bounce). */
+  --spring-press: spring(1 1600 80 0);
+  /* Critically damped control slide (omega 26, zeta 1.0, zero bounce). */
+  --spring-hard: spring(1 676 52 0);
+  /* Underdamped liquid slider fill (omega 22, zeta 0.68). */
+  --spring-liquid: spring(1 484 29.92 0);
+  --spring-drag: spring(1 484 44 0);
   --spring-release: spring(1 199.25 11 5.5);
 }
 
-/* A fill that changes fades in the micro time. */
+/* Hover fill fades. */
+.pebble,
+.droplet,
 .tool,
 .row,
+.toggle-row,
 .chip,
 .menu-item,
-.segment {
-  transition: background-color var(--duration-micro) var(--ease-out);
+.segment,
+.tab,
+.tab-close,
+.dock-tile,
+.calendar-day,
+.well.interactive {
+  transition: background-color var(--duration-small) var(--ease-out);
 }
 
-/* The press, as the mockup draws it: a control recedes 4 px into the
-   page in 90 ms on the ease out, and comes back as fast. */
+/* Critically damped projective press recess. */
+.pebble,
 .droplet,
-.tool {
+.tool,
+.well.interactive,
+.row,
+.toggle-row,
+.segment,
+.dock-tile,
+.calendar-day {
   transform: perspective(180px) translateZ(0);
-  transition: transform var(--duration-micro) var(--ease-out), background-color var(--duration-micro) var(--ease-out);
+  transition:
+    transform var(--duration-small) var(--spring-press),
+    background-color var(--duration-small) var(--ease-out);
 }
 
+.pebble:active,
 .droplet:active,
-.tool:active {
+.tool:active,
+.well.interactive:active,
+.row:active,
+.toggle-row:active,
+.segment:active,
+.dock-tile:active,
+.calendar-day:active {
   transform: perspective(180px) translateZ(-4px);
 }
 
-/* 6.5 Reduced motion: no press, no slide; what changes changes at once. */
+/* Keep the hit target stationary when a child .face carries the visual. */
+.pebble:has(> .face),
+.droplet:has(> .face),
+.tool:has(> .face),
+.well.interactive:has(> .face),
+.row:has(> .face),
+.toggle-row:has(> .face),
+.dock-tile:has(> .face) {
+  transform: none;
+  transition: none;
+}
+
+.pebble > .face,
+.droplet > .face,
+.tool > .face,
+.well.interactive > .face,
+.row > .face,
+.toggle-row > .face,
+.dock-tile > .face {
+  transform: perspective(180px) translateZ(0);
+  transition:
+    transform var(--duration-small) var(--spring-press),
+    background-color var(--duration-small) var(--ease-out);
+}
+
+.pebble:active > .face,
+.droplet:active > .face,
+.tool:active > .face,
+.well.interactive:active > .face,
+.row:active > .face,
+.toggle-row:active > .face,
+.dock-tile:active > .face {
+  transform: perspective(180px) translateZ(-4px);
+}
+
+/* Disabled and passive elements never press. */
+.pebble:disabled,
+.pebble[aria-disabled="true"],
+.pebble.passive,
+.droplet:disabled,
+.droplet[aria-disabled="true"],
+.droplet.passive,
+.tool:disabled,
+.tool[aria-disabled="true"],
+.tool.passive,
+.well.interactive:disabled,
+.well.interactive[aria-disabled="true"],
+.well.interactive.passive,
+.row:disabled,
+.row[aria-disabled="true"],
+.row.passive,
+.toggle-row:disabled,
+.toggle-row[aria-disabled="true"],
+.toggle-row.passive,
+.segment:disabled,
+.segment[aria-disabled="true"],
+.segment.passive,
+.dock-tile:disabled,
+.dock-tile[aria-disabled="true"],
+.dock-tile.passive,
+.calendar-day:disabled,
+.calendar-day[aria-disabled="true"],
+.calendar-day.passive,
+.pebble:disabled > .face,
+.pebble[aria-disabled="true"] > .face,
+.pebble.passive > .face,
+.droplet:disabled > .face,
+.droplet[aria-disabled="true"] > .face,
+.droplet.passive > .face,
+.tool:disabled > .face,
+.tool[aria-disabled="true"] > .face,
+.tool.passive > .face,
+.well.interactive:disabled > .face,
+.well.interactive[aria-disabled="true"] > .face,
+.well.interactive.passive > .face,
+.row:disabled > .face,
+.row[aria-disabled="true"] > .face,
+.row.passive > .face,
+.toggle-row:disabled > .face,
+.toggle-row[aria-disabled="true"] > .face,
+.toggle-row.passive > .face,
+.dock-tile:disabled > .face,
+.dock-tile[aria-disabled="true"] > .face,
+.dock-tile.passive > .face {
+  transform: none;
+}
+
+.panel.pressable {
+  transform: perspective(180px) translateZ(0);
+  transition: transform var(--duration-small) var(--spring-press);
+}
+
+.panel.pressable:active {
+  transform: perspective(180px) translateZ(-1.2px);
+}
+
+.field {
+  transition:
+    border-color var(--duration-small) var(--ease-out),
+    box-shadow var(--duration-small) var(--ease-out);
+}
+
+.switch-knob,
+.switch,
+.level-fill {
+  transition:
+    transform 224ms var(--spring-hard),
+    background-color 224ms var(--spring-hard),
+    width 224ms var(--spring-hard);
+}
+
+.slider-fill {
+  transition: width 300ms var(--spring-liquid);
+}
+
+.slider-thumb {
+  transition:
+    box-shadow var(--duration-micro) var(--ease-out),
+    transform var(--duration-small) var(--spring-press);
+}
+
+@keyframes meniscus-loading {
+  0%, 100% {
+    width: 18%;
+  }
+  50% {
+    width: 78%;
+  }
+}
+
+.loading-fill {
+  animation: meniscus-loading 3.2s var(--ease-in-out) infinite;
+}
+
+/* Overlay entrance and exit helpers. */
+.osd {
+  transition:
+    opacity var(--duration-small) var(--ease-out),
+    transform var(--duration-small) var(--ease-out);
+}
+
+.osd.leaving {
+  transition:
+    opacity var(--duration-small) var(--ease-in-out),
+    transform var(--duration-small) var(--ease-in-out);
+}
+
+.osd.entering,
+.osd.leaving {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+
+.toast {
+  transition:
+    opacity var(--duration-small) var(--ease-out),
+    transform var(--duration-small) var(--ease-out);
+}
+
+.toast.leaving {
+  transition:
+    opacity var(--duration-small) var(--ease-in-out),
+    transform var(--duration-small) var(--ease-in-out);
+}
+
+.toast.entering,
+.toast.leaving,
+.toast.from-right.entering,
+.toast.from-right.leaving {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.toast.from-left.entering,
+.toast.from-left.leaving {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.toast.from-top.entering,
+.toast.from-top.leaving {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.toast.from-bottom.entering,
+.toast.from-bottom.leaving {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.tooltip {
+  transition:
+    opacity var(--duration-tooltip-fade) var(--ease-out),
+    transform var(--duration-tooltip-fade) var(--ease-out);
+}
+
+.tooltip.entering {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .pebble,
+  .pebble:active,
+  .pebble > .face,
+  .pebble:active > .face,
   .droplet,
   .droplet:active,
+  .droplet > .face,
+  .droplet:active > .face,
   .tool,
-  .tool:active {
+  .tool:active,
+  .tool > .face,
+  .tool:active > .face,
+  .well.interactive,
+  .well.interactive:active,
+  .well.interactive > .face,
+  .well.interactive:active > .face,
+  .row,
+  .row:active,
+  .row > .face,
+  .row:active > .face,
+  .toggle-row,
+  .toggle-row:active,
+  .toggle-row > .face,
+  .toggle-row:active > .face,
+  .segment,
+  .segment:active,
+  .dock-tile,
+  .dock-tile:active,
+  .dock-tile > .face,
+  .dock-tile:active > .face,
+  .calendar-day,
+  .calendar-day:active,
+  .panel.pressable,
+  .panel.pressable:active,
+  .chip,
+  .menu-item,
+  .tab,
+  .tab-close,
+  .switch-knob,
+  .switch,
+  .level-fill,
+  .slider-fill,
+  .slider-thumb {
     transform: none;
     transition: none;
   }
 
+  .field {
+    transition:
+      border-color var(--duration-reduced) linear,
+      box-shadow var(--duration-reduced) linear;
+  }
+
+  .osd,
+  .osd.entering,
+  .osd.leaving,
+  .toast,
+  .toast.entering,
+  .toast.leaving,
+  .toast.from-right.entering,
+  .toast.from-right.leaving,
+  .toast.from-left.entering,
+  .toast.from-left.leaving,
+  .toast.from-top.entering,
+  .toast.from-top.leaving,
+  .toast.from-bottom.entering,
+  .toast.from-bottom.leaving,
+  .tooltip,
+  .tooltip.entering {
+    transform: none;
+    transition: opacity var(--duration-reduced) linear;
+  }
+
+  .loading-fill {
+    animation: none;
+    width: 55%;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .pebble,
+  .pebble:active,
+  .pebble > .face,
+  .pebble:active > .face,
+  .droplet,
+  .droplet:active,
+  .droplet > .face,
+  .droplet:active > .face,
+  .tool,
+  .tool:active,
+  .tool > .face,
+  .tool:active > .face,
+  .well.interactive,
+  .well.interactive:active,
+  .well.interactive > .face,
+  .well.interactive:active > .face,
   .row,
-  .chip,
-  .menu-item,
-  .segment {
+  .row:active,
+  .row > .face,
+  .row:active > .face,
+  .toggle-row,
+  .toggle-row:active,
+  .toggle-row > .face,
+  .toggle-row:active > .face,
+  .segment,
+  .segment:active,
+  .dock-tile,
+  .dock-tile:active,
+  .dock-tile > .face,
+  .dock-tile:active > .face,
+  .calendar-day,
+  .calendar-day:active,
+  .panel.pressable,
+  .panel.pressable:active {
+    transform: none;
+  }
+
+  .field {
     transition: none;
+  }
+
+  .loading-fill {
+    animation: none;
+    width: 55%;
   }
 }

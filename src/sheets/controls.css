@@ -1,133 +1,579 @@
-/* Meniscus's controls, as the mockup draws them where it draws them and
-   as sections 3, 4 and 7 of the document say otherwise: the droplet for
-   the one main action, the tool for every other control, the field of
-   paper, the segmented control, chips, menu items, list rows whose
-   selection lifts, counts, and avatars. */
+/* Meniscus controls: unified pebble buttons, droplets, tools, status
+   widgets, raised wells, sliders, switches, text fields, segmented
+   controls, selectable rows, River Slate tabs, overlays, and
+   compatibility controls (chips, menus, badges, avatars). */
 
-/* 4 The droplet: a tone of the accent with a shine where the light falls,
-   ink of the accent, and a soft shadow. Its glint brightens on hover. */
-.droplet {
+/* Inset keyboard focus contour flush inside the widget edge. */
+.pebble:focus-visible,
+.droplet:focus-visible,
+.tool:focus-visible,
+.well.interactive:focus-visible,
+.row:focus-visible,
+.toggle-row:focus-visible,
+.switch:focus-visible,
+.segment:focus-visible,
+.chip:focus-visible,
+.menu-item:focus-visible,
+.tab:focus-visible,
+.tab-close:focus-visible,
+.slider:focus-visible,
+.dock-tile:focus-visible,
+.calendar-day:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+/* Unified pebble button and tool baseline. Default silhouette is a
+   capsule with a transparent center at rest. */
+.pebble,
+.tool {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 30px;
-  padding: 5px 14px;
-  border-radius: var(--radius-button);
+  gap: var(--space-8);
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0 var(--space-14);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
   font-weight: var(--weight-control);
-  color: var(--droplet-ink);
-  background-color: var(--droplet-tone);
-  background-image: radial-gradient(ellipse at 32% 7%, var(--droplet-shine), transparent 70%);
-  box-shadow: var(--droplet-shadow);
+  color: inherit;
+  background-color: transparent;
   cursor: pointer;
 }
 
-.droplet:hover {
+.pebble.circle,
+.droplet.circle,
+.tool.icon {
+  width: var(--target);
+  height: var(--target);
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.pebble.rounded {
+  border-radius: var(--radius-button);
+}
+
+.pebble.chip {
+  border-radius: var(--radius-chip);
+  padding: 0 var(--space-10);
+}
+
+/* Stationary hit-target wrapper: when a control contains a direct .face
+   child, the outer element keeps only the hit box and .face carries the
+   padding, radius, background, and shadows. */
+.pebble:has(> .face),
+.droplet:has(> .face),
+.tool:has(> .face),
+.well.interactive:has(> .face),
+.row:has(> .face),
+.toggle-row:has(> .face),
+.dock-tile:has(> .face) {
+  padding: 0;
+  background-color: transparent;
+  background-image: linear-gradient(transparent, transparent);
+  box-shadow: none;
+}
+
+.pebble > .face,
+.droplet > .face,
+.tool > .face,
+.well.interactive > .face,
+.row > .face,
+.toggle-row > .face,
+.dock-tile > .face {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.pebble > .face,
+.droplet > .face,
+.tool > .face {
+  padding: 0 var(--space-14);
+}
+
+.pebble.circle > .face,
+.droplet.circle > .face,
+.tool.icon > .face,
+.dock-tile > .face {
+  padding: 0;
+}
+
+.pebble.chip > .face {
+  padding: 0 var(--space-10);
+}
+
+.well.interactive > .face {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 7px 10px;
+}
+
+.row > .face,
+.toggle-row > .face {
+  justify-content: flex-start;
+  padding: 0 var(--space-8);
+}
+
+.toggle-row > .face {
+  justify-content: space-between;
+}
+
+/* Optically clear hover and press for pebbles and tools. */
+.pebble:not(:has(> .face)):hover,
+.pebble:not(:has(> .face)):focus-visible,
+.pebble:hover > .face,
+.pebble:focus-visible > .face,
+.tool:not(:has(> .face)):hover,
+.tool:not(:has(> .face)):focus-visible,
+.tool:hover > .face,
+.tool:focus-visible > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
+}
+
+.pebble:not(:has(> .face)):active,
+.pebble:active > .face,
+.tool:not(:has(> .face)):active,
+.tool:active > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
+}
+
+/* Settled sea-glass selection stone. */
+.pebble.selected:not(:has(> .face)),
+.pebble.on:not(:has(> .face)),
+.pebble[aria-selected="true"]:not(:has(> .face)),
+.pebble[aria-pressed="true"]:not(:has(> .face)),
+.pebble.selected > .face,
+.pebble.on > .face,
+.pebble[aria-selected="true"] > .face,
+.pebble[aria-pressed="true"] > .face,
+.tool.on:not(:has(> .face)),
+.tool[aria-selected="true"]:not(:has(> .face)),
+.tool[aria-pressed="true"]:not(:has(> .face)),
+.tool.on > .face,
+.tool[aria-selected="true"] > .face,
+.tool[aria-pressed="true"] > .face {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, var(--pebble-selected-top), var(--pebble-selected-bottom));
+  box-shadow: var(--pebble-selected-shadow), var(--sea-glass-edge-shadow);
+  color: var(--accent-ink);
+}
+
+/* Raised pebble resting sea-glass fill. */
+.pebble.raised:not(:has(> .face)),
+.pebble.raised > .face,
+.tool.well:not(:has(> .face)),
+.tool.well > .face {
+  background-color: transparent;
+  background-image: var(--well-fill);
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+}
+
+/* Filled action / droplet. */
+.droplet,
+.pebble.accent,
+.pebble.primary,
+.pebble.neutral,
+.pebble.danger {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0 var(--space-14);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: var(--weight-control);
+  cursor: pointer;
+}
+
+.droplet:not(:has(> .face)),
+.droplet > .face,
+.pebble.accent:not(:has(> .face)),
+.pebble.accent > .face,
+.pebble.primary:not(:has(> .face)),
+.pebble.primary > .face {
+  color: var(--droplet-ink);
+  background-color: var(--droplet-tone);
+  background-image: var(--droplet-surface-image);
+  box-shadow: var(--droplet-shadow), var(--sea-glass-edge-shadow);
+}
+
+.droplet:not(:has(> .face)):hover,
+.droplet:hover > .face,
+.pebble.accent:not(:has(> .face)):hover,
+.pebble.accent:hover > .face,
+.pebble.primary:not(:has(> .face)):hover,
+.pebble.primary:hover > .face {
   background-image:
     radial-gradient(ellipse at 32% 7%, var(--droplet-glint), transparent 45%),
-    radial-gradient(ellipse at 32% 7%, var(--droplet-shine), transparent 70%);
+    var(--droplet-surface-image);
 }
 
-/* 4.2 Tones. */
-.droplet.danger {
-  --droplet-tone: var(--danger-tone);
-  color: var(--danger-ink);
-}
-
-.droplet.neutral {
-  --droplet-tone: #edf1f5;
-  color: var(--ink);
-}
-
-/* 4.2 Sizes: L 40 with at least 128 across, and the circle. */
 .droplet.large {
   min-height: 40px;
   min-width: 128px;
 }
 
-.droplet.circle {
-  width: var(--target);
-  height: var(--target);
-  padding: 0;
-  border-radius: 999px;
+.droplet.small {
+  min-height: 24px;
+  padding: 0 var(--space-10);
+  font-size: var(--type-small);
 }
 
-/* 4.2 Disabled: half opacity, no shine. */
-.droplet:disabled {
-  opacity: 0.5;
-  background-image: none;
-  cursor: default;
+.droplet.neutral:not(:has(> .face)),
+.droplet.neutral > .face,
+.pebble.neutral:not(:has(> .face)),
+.pebble.neutral > .face {
+  background-color: var(--droplet-neutral-tone);
+  background-image: var(--droplet-surface-image);
+  box-shadow: var(--droplet-shadow), var(--sea-glass-edge-shadow);
+  color: var(--ink);
 }
 
-/* 8 Focus: a 2 px ring of the accent, 3 px out. */
-.droplet:focus-visible,
-.tool:focus-visible,
-.chip:focus-visible,
-.row:focus-visible,
-.menu-item:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
+.droplet.danger:not(:has(> .face)),
+.droplet.danger > .face,
+.pebble.danger:not(:has(> .face)),
+.pebble.danger > .face {
+  background-color: var(--danger-tone);
+  background-image: var(--droplet-surface-image);
+  box-shadow: var(--droplet-shadow), var(--sea-glass-edge-shadow);
+  color: var(--danger-ink);
 }
 
-/* 7 The tool: every secondary action and icon button on glass, with no
-   fill until hover. A tool that is on, or a well, keeps a pale face. */
-.tool {
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-width: 34px;
-  min-height: 30px;
-  padding: 5px 9px;
-  border-radius: var(--radius-button);
-  font-weight: var(--weight-control);
-  color: inherit;
-  cursor: pointer;
+/* Mineral tone pebbles. */
+.pebble.tone-slate:not(:has(> .face)),
+.pebble.tone-slate > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 100% 100% at 50% 50%, color-mix(in srgb, var(--tone-slate) 84%, transparent), color-mix(in srgb, var(--tone-slate) 62%, transparent) 60%, color-mix(in srgb, var(--tone-slate) 34%, transparent));
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+  color: #f6fafc;
 }
 
-.tool:hover {
-  background-color: var(--tool-hover);
+.pebble.tone-ocean:not(:has(> .face)),
+.pebble.tone-ocean > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 100% 100% at 50% 50%, color-mix(in srgb, var(--tone-ocean) 84%, transparent), color-mix(in srgb, var(--tone-ocean) 62%, transparent) 60%, color-mix(in srgb, var(--tone-ocean) 34%, transparent));
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+  color: #f6fafc;
 }
 
-.tool:active {
-  background-color: var(--tool-active);
+.pebble.tone-sage:not(:has(> .face)),
+.pebble.tone-sage > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 100% 100% at 50% 50%, color-mix(in srgb, var(--tone-sage) 84%, transparent), color-mix(in srgb, var(--tone-sage) 62%, transparent) 60%, color-mix(in srgb, var(--tone-sage) 34%, transparent));
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+  color: #f6fafc;
 }
 
-.tool.on,
-.tool.well {
-  background-color: var(--tool-on);
+.pebble.tone-amber:not(:has(> .face)),
+.pebble.tone-amber > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 100% 100% at 50% 50%, color-mix(in srgb, var(--tone-amber) 84%, transparent), color-mix(in srgb, var(--tone-amber) 62%, transparent) 60%, color-mix(in srgb, var(--tone-amber) 34%, transparent));
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+  color: #f6fafc;
 }
 
-.tool.icon {
-  min-width: 30px;
-  padding: 6px;
+.pebble.tone-rose:not(:has(> .face)),
+.pebble.tone-rose > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 100% 100% at 50% 50%, color-mix(in srgb, var(--tone-rose) 84%, transparent), color-mix(in srgb, var(--tone-rose) 62%, transparent) 60%, color-mix(in srgb, var(--tone-rose) 34%, transparent));
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+  color: #f6fafc;
+}
+
+.pebble.tone-plum:not(:has(> .face)),
+.pebble.tone-plum > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 100% 100% at 50% 50%, color-mix(in srgb, var(--tone-plum) 84%, transparent), color-mix(in srgb, var(--tone-plum) 62%, transparent) 60%, color-mix(in srgb, var(--tone-plum) 34%, transparent));
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+  color: #f6fafc;
+}
+
+.pebble.tone-graphite:not(:has(> .face)),
+.pebble.tone-graphite > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 100% 100% at 50% 50%, color-mix(in srgb, var(--tone-graphite) 84%, transparent), color-mix(in srgb, var(--tone-graphite) 62%, transparent) 60%, color-mix(in srgb, var(--tone-graphite) 34%, transparent));
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+  color: #f6fafc;
 }
 
 .tool.destructive {
   color: var(--danger);
 }
 
-/* A tool on paper needs an edge, not transparency (components sheet,
-   "on paper"). */
+/* A tool on paper needs an edge rather than transparency. */
 .paper .tool.edged,
 .tool.edged {
   border: 1px solid var(--line);
-  background-color: var(--paper);
+  background-color: var(--slate-face);
   box-shadow: var(--shadow);
 }
 
-/* 7 The text input: opaque paper with a shallow inset shadow, r 11; a
-   soft halo of the accent on focus. Its placeholder is quiet ink, and
-   what is selected in it stands on the selection's tone. */
+.pebble:disabled,
+.droplet:disabled,
+.tool:disabled,
+.pebble[aria-disabled="true"],
+.droplet[aria-disabled="true"],
+.tool[aria-disabled="true"] {
+  opacity: 0.5;
+  background-image: linear-gradient(transparent, transparent);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Flush status widget: flat pill without border or shadow. */
+.widget {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--target);
+  padding: 0 var(--space-10) 0 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--widget-fill);
+  color: inherit;
+}
+
+.widget.compact {
+  height: 24px;
+  padding: 0 var(--space-8) 0 3px;
+  gap: var(--space-6);
+}
+
+.widget > .pebble.circle {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.widget.compact > .pebble.circle {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+}
+
+.widget-meta {
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.widget.compact .widget-meta {
+  font-size: var(--type-micro);
+}
+
+/* Raised sea-glass well. */
+.well {
+  flex-direction: column;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font-size: var(--type-body);
+  font-weight: var(--weight-control);
+  color: var(--ink);
+}
+
+.well.interactive {
+  cursor: pointer;
+}
+
+.well.interactive:not(:has(> .face)):hover,
+.well.interactive:not(:has(> .face)):focus-visible,
+.well.interactive:hover > .face,
+.well.interactive:focus-visible > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
+}
+
+.well.interactive:not(:has(> .face)):active,
+.well.interactive:active > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
+}
+
+.well:disabled,
+.well[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.well-header {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  font-weight: var(--weight-medium);
+}
+
+.well-title {
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.well-value {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+/* Fluid slider, level indicator, and loading bar. */
+.slider {
+  flex-direction: row;
+  align-items: center;
+  height: var(--target);
+  padding: 0 9px;
+  cursor: pointer;
+}
+
+/* Keep overflow visible on .slider-track so .slider-thumb can overhang. */
+.slider-track,
+.level,
+.loading-bar {
+  width: 100%;
+  height: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--track-off);
+  box-shadow: var(--track-shadow), var(--sea-glass-edge-shadow);
+}
+
+.level,
+.loading-bar {
+  overflow: hidden;
+}
+
+.slider-fill,
+.level-fill,
+.loading-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-fill);
+  background-image: var(--liquid-image);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 60%), inset 0 -2px 4px rgb(20 56 76 / 20%);
+}
+
+.slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin: -3px -9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bead-fill);
+  background-image: var(--bead-image);
+  box-shadow: var(--bead-shadow), var(--sea-glass-edge-shadow);
+}
+
+.slider:state(dragging) .slider-thumb,
+.slider:active .slider-thumb {
+  box-shadow: var(--bead-press-shadow), var(--sea-glass-edge-shadow);
+}
+
+/* Toggle switch and toggle row. */
+.switch {
+  flex-direction: row;
+  align-items: center;
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--track-off);
+  box-shadow: var(--sea-glass-edge-shadow);
+  cursor: pointer;
+}
+
+.switch.on,
+.switch:checked,
+.switch[aria-checked="true"] {
+  background-color: var(--accent-fill);
+  background-image: var(--liquid-image);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 60%), inset 0 -2px 4px rgb(20 56 76 / 20%);
+}
+
+.switch-knob {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--bead-edge);
+  background-color: var(--bead-fill);
+  background-image: var(--bead-image);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 13%), var(--sea-glass-edge-shadow);
+  transform: translateX(0);
+}
+
+.switch.on .switch-knob,
+.switch:checked .switch-knob,
+.switch[aria-checked="true"] .switch-knob {
+  transform: translateX(16px);
+}
+
+.toggle-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: var(--target);
+  padding: 0 var(--space-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.toggle-row:not(:has(> .face)):hover,
+.toggle-row:not(:has(> .face)):focus-visible,
+.toggle-row:hover > .face,
+.toggle-row:focus-visible > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
+}
+
+.toggle-row:not(:has(> .face)):active,
+.toggle-row:active > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
+}
+
+/* Text input field. */
 .field {
   min-height: var(--target);
-  padding: 7px var(--space-10);
+  padding: 5px var(--space-12);
   border-radius: var(--radius-field);
   border: 1px solid transparent;
-  background-color: var(--paper);
-  color: var(--ink-strong);
-  caret-color: var(--ink-strong);
-  box-shadow: inset 0 1px 3px #18283520;
+  background-color: var(--field-fill);
+  background-image: var(--field-surface-image);
+  color: var(--paper-ink);
+  caret-color: var(--text-cursor);
+  box-shadow: var(--field-shadow), var(--sea-glass-edge-shadow);
 }
 
 .field::placeholder {
@@ -148,33 +594,423 @@
   border-color: var(--danger);
 }
 
-/* 7.1 The segmented control: a pale track, and the chosen segment as a
-   face of paper. */
+/* Segmented control. */
 .segments {
   flex-direction: row;
-  padding: 4px;
-  border-radius: var(--radius-group);
-  background-color: #ffffff38;
+  padding: var(--space-4);
+  gap: 2px;
+  border: 1px solid transparent;
+  border-radius: 19px;
+  background-color: var(--segments-track);
+  box-shadow: var(--sea-glass-edge-shadow);
 }
 
 .segment {
   flex-grow: 1;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  border-radius: var(--radius-button);
-  font-size: var(--type-caption);
+  min-height: var(--target);
+  padding: 0 var(--space-14);
+  border-radius: var(--radius-pill);
+  font-size: var(--type-body);
   font-weight: var(--weight-control);
+  background-color: transparent;
   cursor: pointer;
 }
 
-.segment.on {
-  background-color: #fffefcde;
-  color: var(--accent-ink);
-  box-shadow: var(--shadow);
+.segment:hover,
+.segment:focus-visible {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
 }
 
-/* 3 A chip, r 8. */
+.segment:active {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
+}
+
+.segment.on,
+.segment[aria-selected="true"],
+.segment[aria-pressed="true"] {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, var(--pebble-selected-top), var(--pebble-selected-bottom));
+  box-shadow: var(--pebble-selected-shadow), var(--sea-glass-edge-shadow);
+  color: var(--accent-ink);
+}
+
+/* Selectable row and shortcut tile. */
+.row {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--target);
+  padding: 0 var(--space-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+
+.row:not(.passive):not(:disabled):not([aria-disabled="true"]):not(:has(> .face)):hover,
+.row:not(.passive):not(:disabled):not([aria-disabled="true"]):hover > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
+}
+
+.row.selected:not(:has(> .face)),
+.row[aria-selected="true"]:not(:has(> .face)),
+.row.selected > .face,
+.row[aria-selected="true"] > .face {
+  border-radius: var(--radius-chip);
+  background-color: transparent;
+  background-image: linear-gradient(180deg, var(--pebble-selected-top), var(--pebble-selected-bottom));
+  box-shadow: var(--pebble-selected-shadow), var(--sea-glass-edge-shadow);
+  color: var(--accent-ink);
+  font-weight: var(--weight-control);
+}
+
+.row.tile {
+  padding: var(--space-4) var(--space-6);
+  gap: var(--space-6);
+}
+
+.row-secondary,
+.row-trailing {
+  font-size: var(--type-micro);
+  line-height: 12px;
+  color: var(--ink-secondary);
+}
+
+.row.passive {
+  cursor: default;
+}
+
+.row:disabled,
+.row[aria-disabled="true"] {
+  opacity: 0.5;
+  color: var(--ink-tertiary);
+  cursor: default;
+}
+
+/* River Slate folder tabs and grouped tabs. */
+.tab-strip {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: var(--space-4);
+  min-height: var(--target);
+  overflow: hidden;
+}
+
+.tab {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--target);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-button) var(--radius-button) 0 0;
+  border: 1px solid var(--slate-inactive-border);
+  border-bottom-width: 0;
+  background-color: var(--slate-inactive);
+  color: var(--slate-inactive-ink);
+  box-shadow: inset 0 -3px 6px var(--slate-tuck);
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+
+.tab:hover {
+  background-color: color-mix(in srgb, var(--slate-inactive) 65%, var(--slate-face));
+  color: var(--accent-ink);
+}
+
+.tab.selected,
+.tab[aria-selected="true"] {
+  background-color: var(--slate-face);
+  background-image: linear-gradient(180deg, var(--slate-top), var(--slate-bottom));
+  border-color: var(--slate-border);
+  color: var(--accent-ink);
+  font-weight: var(--weight-control);
+  box-shadow: 0 2px 6px #182a3812, inset 0 1px 0 var(--slate-bevel-light);
+}
+
+.tab-panel {
+  background-color: var(--slate-face);
+  background-image: var(--paper-fill);
+  color: var(--slate-ink);
+  border: 1px solid var(--slate-border);
+  border-radius: var(--radius-container);
+  box-shadow: var(--paper-shadow), inset 0 1px 0 var(--slate-bevel-light), inset 0 -1px 0 var(--slate-bevel-shade);
+}
+
+.tab-group {
+  flex-direction: row;
+  align-items: center;
+  height: 32px;
+  gap: 0;
+  padding: 0;
+}
+
+.tab-pane {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  min-width: 100px;
+  max-width: 116px;
+  padding: 0 var(--space-8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.tab-separator {
+  width: 1px;
+  height: 16px;
+  margin: 0 1px;
+  background-color: var(--slate-inactive-border);
+}
+
+.tab-close {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-button);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tab-close:hover {
+  background-color: rgb(46 52 54 / 12%);
+}
+
+.tab-strip.terminal .tab,
+.tab.terminal {
+  background-color: var(--terminal-inactive);
+  border-color: var(--terminal-inactive);
+  color: var(--terminal-ink);
+}
+
+.tab-strip.terminal .tab.selected,
+.tab-strip.terminal .tab[aria-selected="true"],
+.tab.terminal.selected,
+.tab-panel.terminal {
+  background-color: var(--terminal);
+  background-image: linear-gradient(var(--terminal), var(--terminal));
+  border-color: var(--terminal);
+  color: var(--terminal-ink);
+  box-shadow: var(--paper-shadow), inset 0 1px 0 rgb(255 255 255 / 26%);
+}
+
+/* Overlays and desktop controls. */
+.osd {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 40px;
+  min-width: 40px;
+  max-width: 480px;
+  padding: 0 var(--space-18);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background-color: var(--frost-color);
+  background-image: var(--frost-fill);
+  backdrop-filter: var(--frost-blur);
+  color: var(--ink);
+  box-shadow: var(--frost-shadow), var(--sea-glass-panel-edge-shadow), inset 0 1px 0 var(--frost-rim);
+  font-size: var(--type-small);
+}
+
+.osd.accent {
+  color: var(--accent-ink);
+}
+
+.osd.danger {
+  background-color: var(--frost-alert);
+  background-image: linear-gradient(var(--frost-alert), var(--frost-alert));
+  color: var(--danger);
+}
+
+.tooltip {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  min-width: var(--target);
+  max-width: 360px;
+  padding: 0 var(--space-12);
+  border: 1px solid transparent;
+  border-radius: var(--radius-chip);
+  background-color: transparent;
+  background-image: var(--frost-dark-fill);
+  backdrop-filter: var(--frost-blur);
+  color: var(--frost-dark-ink);
+  box-shadow: var(--shadow), var(--sea-glass-edge-shadow), inset 0 1px 0 var(--frost-dark-rim), inset 0 0 0 1px var(--frost-dark-edge);
+  font-size: var(--type-small);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-8);
+  width: 352px;
+  min-height: 132px;
+  padding: var(--space-12);
+  border: 1px solid transparent;
+  border-radius: var(--radius-container);
+  background-color: var(--frost-color);
+  background-image: var(--frost-fill);
+  backdrop-filter: var(--frost-blur);
+  color: var(--ink);
+  box-shadow: var(--frost-shadow), var(--sea-glass-panel-edge-shadow), inset 0 1px 0 var(--frost-rim);
+  font-size: var(--type-small);
+}
+
+.toast-app {
+  font-size: var(--type-caption);
+  color: var(--ink-secondary);
+}
+
+.toast-summary {
+  font-size: var(--type-toast-summary);
+  font-weight: var(--weight-control);
+}
+
+.toast-body {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast-actions {
+  flex-direction: row;
+  gap: var(--space-4);
+}
+
+.dock-tile {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.dock-tile:not(:has(> .face)):hover,
+.dock-tile:not(:has(> .face)):focus-visible,
+.dock-tile:hover > .face,
+.dock-tile:focus-visible > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
+}
+
+.dock-tile:not(:has(> .face)):active,
+.dock-tile:active > .face {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
+}
+
+.dock-tile.selected:not(:has(> .face)),
+.dock-tile.on:not(:has(> .face)),
+.dock-tile[aria-selected="true"]:not(:has(> .face)),
+.dock-tile[aria-pressed="true"]:not(:has(> .face)),
+.dock-tile.selected > .face,
+.dock-tile.on > .face,
+.dock-tile[aria-selected="true"] > .face,
+.dock-tile[aria-pressed="true"] > .face {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, var(--pebble-selected-top), var(--pebble-selected-bottom));
+  box-shadow: var(--pebble-selected-shadow), var(--sea-glass-edge-shadow);
+  color: var(--accent-ink);
+}
+
+.dock-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 20px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-mark);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-4);
+  font-size: var(--type-small);
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-control);
+  color: var(--ink-secondary);
+}
+
+.calendar-day {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-min);
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+
+.calendar-day:hover,
+.calendar-day:focus-visible {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
+}
+
+.calendar-day:active {
+  background-color: transparent;
+  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
+}
+
+.calendar-day.today {
+  background-color: transparent;
+  background-image: var(--well-fill);
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
+  color: var(--accent-ink);
+  font-weight: var(--weight-control);
+}
+
+.calendar-day.selected {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, var(--pebble-selected-top), var(--pebble-selected-bottom));
+  box-shadow: var(--pebble-selected-shadow), var(--sea-glass-edge-shadow);
+  color: var(--accent-ink);
+  font-weight: var(--weight-control);
+}
+
+.calendar-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-ink);
+}
+
+/* Compatibility controls: chips, menus, badges, and avatars. */
 .chip {
   flex-direction: row;
   align-items: center;
@@ -197,7 +1033,6 @@
   color: var(--accent-ink);
 }
 
-/* An item of a menu on frost. */
 .menu-item {
   flex-direction: row;
   align-items: center;
@@ -225,37 +1060,13 @@
   background-color: var(--line);
 }
 
-/* 7 List rows on utility glass. The selection lifts as a pale face with
-   the small shadow, takes the accent's ink and goes bold, so that color
-   is never the only signal (8). */
-.row {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--space-10);
-  padding: var(--space-6) var(--space-8);
-  border-radius: var(--radius-chip);
-  cursor: pointer;
-}
-
-.row:hover {
-  background-color: var(--tool-hover);
-}
-
-.row.selected {
-  background-color: var(--selected);
-  color: var(--accent-ink);
-  box-shadow: var(--shadow);
-}
-
-/* A count, as a small pill: the accent for what highlights, a well for
-   the rest. */
 .badge {
   min-width: 20px;
   height: 20px;
   padding: 0 var(--space-6);
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background-color: var(--well);
   box-shadow: var(--shadow);
   color: var(--ink);
@@ -268,22 +1079,283 @@
   color: var(--on-accent);
 }
 
-/* An avatar: a circle of a tint with the initial on it, or a picture. */
 .avatar {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
   color: #ffffff;
   font-weight: bold;
 }
 
-.avatar.tint-0 { background-color: #357bd4; }
-.avatar.tint-1 { background-color: #2190a4; }
-.avatar.tint-2 { background-color: #24785e; }
-.avatar.tint-3 { background-color: #c88800; }
-.avatar.tint-4 { background-color: #d04c25; }
-.avatar.tint-5 { background-color: #ce4774; }
-.avatar.tint-6 { background-color: #8150bc; }
-.avatar.tint-7 { background-color: #607386; }
+.avatar.tint-0 { background-color: var(--accent-blue); }
+.avatar.tint-1 { background-color: var(--accent-teal); }
+.avatar.tint-2 { background-color: var(--accent-green); }
+.avatar.tint-3 { background-color: var(--accent-amber); }
+.avatar.tint-4 { background-color: var(--accent-orange); }
+.avatar.tint-5 { background-color: var(--accent-rose); }
+.avatar.tint-6 { background-color: var(--accent-violet); }
+.avatar.tint-7 { background-color: var(--accent-slate); }
+
+/* Reduced transparency overrides: opaque fallbacks without blur. */
+@media (prefers-reduced-transparency: reduce) {
+  .pebble:not(:has(> .face)):hover,
+  .pebble:hover > .face,
+  .tool:not(:has(> .face)):hover,
+  .tool:hover > .face,
+  .row:not(.passive):not(:disabled):not([aria-disabled="true"]):not(:has(> .face)):hover,
+  .row:not(.passive):not(:disabled):not([aria-disabled="true"]):hover > .face,
+  .toggle-row:not(:has(> .face)):hover,
+  .toggle-row:hover > .face,
+  .segment:hover,
+  .dock-tile:not(:has(> .face)):hover,
+  .dock-tile:hover > .face,
+  .calendar-day:hover {
+    background-color: var(--pebble-fallback-hover);
+    background-image: linear-gradient(var(--pebble-fallback-hover), var(--pebble-fallback-hover));
+    box-shadow: none;
+  }
+
+  .pebble:not(:has(> .face)):active,
+  .pebble:active > .face,
+  .tool:not(:has(> .face)):active,
+  .tool:active > .face,
+  .toggle-row:not(:has(> .face)):active,
+  .toggle-row:active > .face,
+  .segment:active,
+  .dock-tile:not(:has(> .face)):active,
+  .dock-tile:active > .face,
+  .calendar-day:active {
+    background-color: var(--pebble-fallback-press);
+    background-image: linear-gradient(var(--pebble-fallback-press), var(--pebble-fallback-press));
+    box-shadow: none;
+  }
+
+  .pebble.selected:not(:has(> .face)),
+  .pebble.on:not(:has(> .face)),
+  .pebble[aria-selected="true"]:not(:has(> .face)),
+  .pebble[aria-pressed="true"]:not(:has(> .face)),
+  .pebble.selected > .face,
+  .pebble.on > .face,
+  .pebble[aria-selected="true"] > .face,
+  .pebble[aria-pressed="true"] > .face,
+  .tool.on:not(:has(> .face)),
+  .tool.on > .face,
+  .row.selected:not(:has(> .face)),
+  .row.selected > .face,
+  .segment.on,
+  .dock-tile.selected:not(:has(> .face)),
+  .dock-tile.selected > .face,
+  .calendar-day.selected {
+    background-color: var(--pebble-fallback-selected);
+    background-image: linear-gradient(var(--pebble-fallback-selected), var(--pebble-fallback-selected));
+    box-shadow: none;
+  }
+
+  .pebble.selected:not(:has(> .face)):hover,
+  .pebble.on:not(:has(> .face)):hover,
+  .pebble.selected:hover > .face,
+  .pebble.on:hover > .face,
+  .tool.on:not(:has(> .face)):hover,
+  .tool.on:hover > .face,
+  .row.selected:not(:has(> .face)):hover,
+  .row.selected:hover > .face,
+  .segment.on:hover,
+  .dock-tile.selected:not(:has(> .face)):hover,
+  .dock-tile.selected:hover > .face,
+  .calendar-day.selected:hover {
+    background-color: var(--pebble-fallback-selected-hover);
+    background-image: linear-gradient(var(--pebble-fallback-selected-hover), var(--pebble-fallback-selected-hover));
+    box-shadow: none;
+  }
+
+  .pebble.selected:not(:has(> .face)):active,
+  .pebble.on:not(:has(> .face)):active,
+  .pebble.selected:active > .face,
+  .pebble.on:active > .face,
+  .tool.on:not(:has(> .face)):active,
+  .tool.on:active > .face,
+  .row.selected:not(:has(> .face)):active,
+  .row.selected:active > .face,
+  .segment.on:active,
+  .dock-tile.selected:not(:has(> .face)):active,
+  .dock-tile.selected:active > .face,
+  .calendar-day.selected:active {
+    background-color: var(--pebble-fallback-selected-press);
+    background-image: linear-gradient(var(--pebble-fallback-selected-press), var(--pebble-fallback-selected-press));
+    box-shadow: none;
+  }
+
+  .pebble.tone-slate:not(:has(> .face)),
+  .pebble.tone-slate > .face {
+    background-color: var(--tone-slate);
+    background-image: linear-gradient(var(--tone-slate), var(--tone-slate));
+  }
+
+  .pebble.tone-ocean:not(:has(> .face)),
+  .pebble.tone-ocean > .face {
+    background-color: var(--tone-ocean);
+    background-image: linear-gradient(var(--tone-ocean), var(--tone-ocean));
+  }
+
+  .pebble.tone-sage:not(:has(> .face)),
+  .pebble.tone-sage > .face {
+    background-color: var(--tone-sage);
+    background-image: linear-gradient(var(--tone-sage), var(--tone-sage));
+  }
+
+  .pebble.tone-amber:not(:has(> .face)),
+  .pebble.tone-amber > .face {
+    background-color: var(--tone-amber);
+    background-image: linear-gradient(var(--tone-amber), var(--tone-amber));
+  }
+
+  .pebble.tone-rose:not(:has(> .face)),
+  .pebble.tone-rose > .face {
+    background-color: var(--tone-rose);
+    background-image: linear-gradient(var(--tone-rose), var(--tone-rose));
+  }
+
+  .pebble.tone-plum:not(:has(> .face)),
+  .pebble.tone-plum > .face {
+    background-color: var(--tone-plum);
+    background-image: linear-gradient(var(--tone-plum), var(--tone-plum));
+  }
+
+  .pebble.tone-graphite:not(:has(> .face)),
+  .pebble.tone-graphite > .face {
+    background-color: var(--tone-graphite);
+    background-image: linear-gradient(var(--tone-graphite), var(--tone-graphite));
+  }
+
+  .calendar-day.today {
+    background-color: var(--selection);
+    background-image: linear-gradient(var(--selection), var(--selection));
+    box-shadow: none;
+  }
+
+  .osd,
+  .toast {
+    background-color: var(--fallback-frost);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .tooltip {
+    background-color: var(--fallback-dark-frost);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .field {
+    background-color: var(--paper-field-fill);
+    box-shadow: none;
+  }
+
+  .droplet:not(:has(> .face)),
+  .droplet > .face,
+  .well,
+  .slider-thumb,
+  .switch-knob {
+    box-shadow: none;
+  }
+
+  .well {
+    background-color: var(--fallback-utility);
+  }
+}
+
+/* Increased contrast overrides: solid fills and explicit edges. */
+@media (prefers-contrast: more) {
+  .pebble.raised,
+  .pebble:hover,
+  .pebble:active,
+  .pebble.selected,
+  .pebble.on,
+  .droplet,
+  .tool:hover,
+  .tool:active,
+  .tool.on,
+  .tool.well,
+  .well,
+  .segments,
+  .switch,
+  .slider-track,
+  .level,
+  .loading-bar,
+  .field,
+  .tab,
+  .tab-panel,
+  .osd,
+  .tooltip,
+  .toast {
+    border-color: var(--fallback-edge);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .osd,
+  .toast {
+    background-color: var(--fallback-frost);
+  }
+
+  .tooltip {
+    background-color: var(--fallback-dark-frost);
+  }
+
+  .field {
+    background-color: var(--paper);
+  }
+
+  .well {
+    background-color: var(--fallback-utility);
+  }
+
+  .slider-thumb,
+  .switch-knob {
+    border: 1px solid var(--fallback-edge);
+    box-shadow: none;
+  }
+
+  .slider-fill,
+  .level-fill,
+  .loading-fill,
+  .switch.on,
+  .switch:checked,
+  .switch[aria-checked="true"] {
+    box-shadow: none;
+  }
+
+  .pebble:hover,
+  .tool:hover,
+  .row:not(.passive):not(:disabled):not([aria-disabled="true"]):hover,
+  .toggle-row:hover,
+  .segment:hover,
+  .dock-tile:hover,
+  .calendar-day:hover {
+    background-color: var(--pebble-fallback-hover);
+    background-image: linear-gradient(var(--pebble-fallback-hover), var(--pebble-fallback-hover));
+  }
+
+  .pebble:active,
+  .tool:active,
+  .toggle-row:active,
+  .segment:active,
+  .dock-tile:active,
+  .calendar-day:active {
+    background-color: var(--pebble-fallback-press);
+    background-image: linear-gradient(var(--pebble-fallback-press), var(--pebble-fallback-press));
+  }
+
+  .pebble.selected,
+  .pebble.on,
+  .tool.on,
+  .row.selected,
+  .segment.on,
+  .dock-tile.selected,
+  .calendar-day.selected {
+    background-color: var(--pebble-fallback-selected);
+    background-image: linear-gradient(var(--pebble-fallback-selected), var(--pebble-fallback-selected));
+  }
+}

@@ -19,15 +19,20 @@ newer one. A program that takes meniscus also takes zui, as
 
 - **Glass.** The window's own surface, tinted with the accent and blurred.
   Utility glass is a wash for a sidebar or a list, laid on the window's
-  glass with no second blur.
-- **Paper.** Opaque, warm surfaces for what you read or work in, lifted by
-  a shadow.
-- **The droplet.** The button for the one main action of a view, in a tone
-  of the accent.
-- **Frost.** Menus and popovers, translucent and blurred. Dark frost is a
-  tooltip.
-- **Controls.** Tool buttons, text fields, segmented controls, chips, menu
-  items, list rows, count badges and avatars.
+  glass with no second blur. Glass bars anchor header and footer chrome.
+- **Paper and River Slate.** Opaque surfaces for what you read or work in,
+  lifted by a shadow, with River Slate as the default paper, warm sand
+  (`.paper-sand`) and empty-state paper (`.paper-empty`).
+- **Pebble, droplet, widget and well.** Tactile raised/selected/toned
+  `.pebble` buttons with nested `.face` highlights, `.droplet` primary
+  actions, flush tinted `.widget` status stadium pills and raised sea-glass
+  `.well` Pebble containers.
+- **Frost and overlays.** Menus, alerts, popovers and panels (`.frost`,
+  `.frost-see-through`, `.panel`, `.frost-dark`, `.scrim`), plus `.osd`,
+  `.tooltip`, `.toast`, `.dock-tile`, `.drag-rail` and `.drag-card`.
+- **Controls.** Tool buttons, sliders, level and loading bars, switches,
+  toggle rows, text fields, segmented controls, chips, menu items, list
+  rows, folder and grouped tabs, calendar grids, count badges and avatars.
 - **Tokens.** The colors, shadows, radii, spacing and type sizes are
   custom properties. Setting `--accent` recolors everything that derives
   from it.
@@ -112,11 +117,11 @@ the sheets it imports, such as `meniscus/tokens.css`.
 | Sheet | What it defines |
 |---|---|
 | `meniscus.css` | Imports the others, in the order below. |
-| `tokens.css` | The colors, shadows, radii, spacing, fonts and type sizes as custom properties on `:root`, with the dark values and the solid fallbacks for reduced transparency and high contrast. |
-| `motion.css` | Durations, easings and the release spring as custom properties, the fades of fills, and the press of `.droplet` and `.tool`. Under reduced motion nothing moves. |
-| `materials.css` | `.wallpaper`, `.glass`, `.glass-utility`, `.line-start`, `.line-end`, `.line-top`, `.line-bottom`, `.paper`, `.paper-empty`, `.well`, `.frost`, `.frost-dark`, `.scrim`. |
-| `type.css` | `.type-ui`, the sizes `.type-page-title`, `.type-title`, `.type-body`, `.type-small`, `.type-caption`, `.type-micro` and `.type-code`, the list label `.type-section`, the inks `.type-secondary`, `.type-tertiary`, `.type-accent` and `.type-danger`, and the weight `.type-strong`. |
-| `controls.css` | `.droplet` with `.danger`, `.neutral`, `.large` and `.circle`. `.tool` with `.on`, `.well`, `.icon`, `.edged` and `.destructive`. `.field` with `.invalid`. `.segments`, and `.segment` with `.on`. `.chip` with `.on`. `.menu-item` with `.destructive`, and `.menu-separator`. `.row` with `.selected`. `.badge` with `.highlight`. `.avatar` with `.tint-0` to `.tint-7`. |
+| `tokens.css` | The colors (including River Slate and 8 accent presets), shadows, radii, spacing, fonts and type sizes as custom properties on `:root`, with dark values and solid fallbacks for reduced transparency and high contrast (in both light and dark). |
+| `motion.css` | Durations, easings, critically damped press/switch springs and the underdamped fluid slider spring as custom properties, fill fades, press feedback and overlay/loading keyframes. Under reduced motion nothing moves. |
+| `materials.css` | `.wallpaper`, `.glass`, `.glass-utility`, `.glass-bar`, `.line-start`, `.line-end`, `.line-top`, `.line-bottom`, `.paper`, `.paper-sand`, `.paper-empty`, `.well` (with `.interactive`, `.well-header`, `.well-title`, `.well-value`), `.frost` (with `.alert`), `.frost-see-through`, `.panel` (with `.pressable`), `.frost-dark`, `.scrim`, `.drag-rail`, `.drag-card`. |
+| `type.css` | `.type-ui`, `.type-serif`, `.type-emoji`, `.type-tabular`, the sizes `.type-hero`, `.type-page-title`, `.type-title`, `.type-heading`, `.type-body`, `.type-toast-summary`, `.type-small`, `.type-caption`, `.type-micro` and `.type-code`, the list label `.type-section`, the inks `.type-secondary`, `.type-tertiary`, `.type-glass`, `.type-glass-secondary`, `.type-inverse`, `.type-accent`, `.type-danger`, `.type-success` and `.type-warning`, and the weights `.type-medium` and `.type-strong`. |
+| `controls.css` | `.pebble` (with `.circle`, `.rounded`, `.chip`, `.raised`, `.selected`, `.accent`, `.neutral`, `.danger`, `.tone-slate`..`.tone-graphite` and nested `.face`). `.droplet` (with `.danger`, `.neutral`, `.large`, `.small` and `.circle`). `.tool` (with `.on`, `.well`, `.icon`, `.edged` and `.destructive`). `.widget` (with `.compact` and `.widget-meta`). `.slider`, `.level`, `.loading-bar`, `.switch`, `.toggle-row`. `.field` (with `.invalid`). `.segments`, `.segment` (with `.on`), `.chip` (with `.on`). `.menu-item` (with `.destructive`), `.menu-separator`. `.row` (with `.selected`, `.tile`, `.passive`, `.row-secondary`, `.row-trailing`). `.tab-strip`, `.tab` (with `.selected`), `.tab-panel`, `.tab-group`, `.tab-pane`, `.tab-separator`, `.tab-close`, `.terminal`. `.osd` (with `.accent`, `.danger`), `.tooltip`, `.toast` (with `.toast-app`, `.toast-summary`, `.toast-body`, `.toast-actions`). `.dock-tile`, `.dock-dot`. `.calendar-grid`, `.calendar-weekday`, `.calendar-day` (with `.today`, `.selected`), `.calendar-dot`. `.badge` (with `.highlight`). `.avatar` (with `.tint-0` to `.tint-7`). |
 
 The UI typeface is Inter, which zui embeds, at 14 px with a line height of
 1.45. Code uses IBM Plex Mono, with DejaVu Sans Mono and `monospace` as
@@ -127,32 +132,47 @@ fallbacks.
 | Media query | What changes |
 |---|---|
 | `prefers-color-scheme: dark` | The tokens take their dark values. |
-| `prefers-reduced-transparency: reduce` | Glass and frost turn solid and lose their blur. |
-| `prefers-contrast: more` | Glass and frost turn solid and lose their blur, and paper and lines get a 1 px edge of the darkest ink. |
-| `prefers-reduced-motion: reduce` | Controls do not press or fade. Changes apply at once. |
+| `prefers-reduced-transparency: reduce` | Glass and frost turn solid and lose their blur, in both light and dark. |
+| `prefers-contrast: more` | Glass and frost turn solid and lose their blur, and paper and lines get a 1 px edge of the darkest ink, in both light and dark. |
+| `prefers-reduced-motion: reduce` | Controls do not press or fade, and overlays crossfade in place over 120 ms. |
 
 ## Sources
 
-The values come from the
-[Meniscus design language](https://github.com/retblast/rshell/blob/main/docs/design/meniscus/meniscus-design-language.md)
-document, working draft v0.5 of 12 December 2026, in the rshell
-repository, and from a newer mockup of the language, "rcodE & rterm ·
-Meniscus", which is not public. Where the two differ, the sheets take the
-mockup's values. Comments in the sheets cite the document's sections by
-number.
+The values come from [retblast/meniscus](https://github.com/retblast/meniscus),
+the canonical Meniscus design system repository: River Slate, Sea Glass optics,
+Pebble/Widget/Well primitives, folder and grouped tabs, overlays, critically
+damped press and switch springs, and the underdamped fluid slider spring.
+The earlier [rshell working draft](https://github.com/retblast/rshell/blob/main/docs/design/meniscus/meniscus-design-language.md)
+(v0.5, 12 December 2026) and the "rcodE & rterm · Meniscus" mockup provided the
+initial values. Where the draft and `retblast/meniscus` differ, the sheets
+follow `retblast/meniscus`.
 
-The dark theme is this package's own proposal, since neither source
-designs one, and `src/sheets/tokens.css` says so. Paper turns a warm
-charcoal, glass tints dark, and the inks lighten to keep their contrast. The
-accent keeps its hue. Where it fills, it turns deeper and more saturated,
-and where it draws a ring or a border, it turns lighter.
-`drafts/dark-accent.html` is the page on which the dark accent was chosen.
+The dark theme derives from the same design system: paper turns a dark River
+Slate, glass tints dark, and the inks lighten to keep their contrast. The
+accent keeps its hue. Where it fills, it turns deeper and more saturated, and
+where it draws a ring or a border, it turns lighter. `drafts/dark-accent.html`
+is the page on which the original dark accent was chosen.
+
+## Limitations
+
+Standard CSS and zui's engine cannot express every part of `retblast/meniscus`
+1:1. These parts are out of scope for static stylesheets:
+
+- Dynamic backdrop WCAG contrast solving against live desktop imagery.
+- `meniscus_material_manager_v1` compositor optical stacking, bevel refraction
+  and chromatic fringe.
+- Cursor-tracking pointer light and 3D projective tilt on interactive surfaces.
+- Procedural River Slate mineral grain textures.
+- Concave Bézier folder-tab ear and popover-nub polygons.
+- Live velocity-carrying spring interrupts and multi-spring fluid caustic or
+  pinch overlays.
+- Output beyond 8-bit sRGB.
 
 ## Build and test
 
 | Command | What it does |
 |---|---|
-| `zig build test` | Checks that the module embeds its sheets. Then it opens a window of zui's test harness with the whole sheet, in light, dark, reduced transparency and high contrast, and fails on any rule, declaration or at-rule that zui drops. The harness needs no display. |
+| `zig build test` | Checks that the module embeds its sheets. Then it opens a window of zui's test harness with the whole sheet, in light, dark, reduced transparency, high contrast and reduced motion, and fails on any rule, declaration or at-rule that zui drops. The harness needs no display. |
 
 The first run fetches zui. To test against your own checkout of it, add
 `--fork=../zui`.

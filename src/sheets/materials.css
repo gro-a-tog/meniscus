@@ -1,12 +1,6 @@
-/* Meniscus's materials (section 2), each a class that any element takes.
-   Section 1.1 says which material an element is: frost for what leaves on
-   its own, paper for what eyes rest on or hands work in, a droplet for
-   the one main action, and glass for the rest of the chrome. */
+/* Surface materials: wallpaper ground, Sea Glass, River Slate paper,
+   frost, dark frost, raised wells, and drag surfaces. */
 
-/* The ground under a window's glass where nothing behind the window is
-   blurred: the program's own wallpaper, whose blobs are soft already, so
-   that it needs no blur of its own (2.1, "an in-app blur of the
-   application's own wallpaper layer"). */
 .wallpaper {
   background-color: var(--wallpaper-base);
   background-image:
@@ -15,21 +9,24 @@
     radial-gradient(50% 40% at 80% 20%, var(--wallpaper-c), transparent);
 }
 
-/* 2.1 Glass: the window's own surface, glanced at and almost never
-   touched. Only the window's background is glass; content never is. */
 .glass {
   background-image: var(--glass-fill);
   backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-shadow);
+  box-shadow: var(--glass-shadow), var(--sea-glass-panel-edge-shadow);
   color: var(--ink);
 }
 
-/* 2.1 Utility glass: a sidebar or a list to pick from. It lies on the
-   window's glass as a wash, never as a second blur (1.2), with a line at
-   its edge. */
+/* Secondary pane over window glass; uses no second backdrop blur. */
 .glass-utility {
   background-image: var(--glass-utility-fill);
   color: var(--ink);
+}
+
+.glass-bar {
+  background-image: var(--glass-utility-fill);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-group);
 }
 
 .line-end {
@@ -48,49 +45,114 @@
   border-top: 1px solid var(--line);
 }
 
-/* 2.2 Paper: opaque, warm, and lifted by its shadow. Never translucent. */
+/* River Slate paper surface with upper sheen and inner bevel. */
 .paper {
   background-color: var(--paper);
+  background-image: var(--paper-fill);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-edge);
+  border-radius: var(--paper-radius);
+  box-shadow:
+    var(--paper-shadow),
+    inset 0 1px 0 var(--slate-bevel-light),
+    inset 0 -1px 0 var(--slate-bevel-shade);
+}
+
+.paper-sand {
+  background-color: var(--paper-sand);
   color: var(--ink-strong);
   border: 1px solid var(--paper-edge);
   border-radius: var(--paper-radius);
   box-shadow: var(--paper-shadow);
 }
 
-/* Empty or inactive paper. */
 .paper-empty {
   background-color: var(--paper-empty);
   color: var(--ink-secondary);
 }
 
-/* A well on glass: a pale raised face (7.2, "keep wells raised"). */
+/* Raised sea-glass rounded-rect pebble well. */
 .well {
   background-color: var(--well);
+  background-image: var(--well-fill);
   border-radius: var(--radius-button);
-  box-shadow: var(--shadow);
+  box-shadow: var(--pebble-raised-shadow), var(--sea-glass-edge-shadow);
 }
 
-/* 2.3 Frost: menus and popovers, there for seconds, see-through and
-   blurred, anchored to their source, with a rim of light at the top. */
+/* Translucent frost surface for menus and popovers. */
 .frost {
   background-color: var(--frost-color);
   background-image: var(--frost-fill);
   backdrop-filter: var(--frost-blur);
   color: var(--ink);
   border-radius: var(--radius-container);
-  box-shadow: var(--frost-shadow), inset 0 1px 0 var(--frost-rim), inset 0 0 0 1px #ffffff40;
+  box-shadow:
+    var(--frost-shadow),
+    var(--sea-glass-panel-edge-shadow),
+    inset 0 1px 0 var(--frost-rim);
 }
 
-/* 2.3 Dark frost: a tooltip. */
+.frost.alert,
+.frost-alert {
+  background-color: var(--frost-alert);
+}
+
+.frost-see-through {
+  background-color: var(--frost-see-through);
+}
+
+.panel {
+  padding: var(--panel-padding);
+  overflow: hidden;
+}
+
+/* Accent-tinted translucent dark frost for tooltips. */
 .frost-dark {
-  background-color: var(--frost-dark);
+  background-color: transparent;
+  background-image: var(--frost-dark-fill);
+  backdrop-filter: var(--frost-blur);
   color: var(--frost-dark-ink);
   border-radius: var(--radius-chip);
-  box-shadow: var(--shadow);
+  box-shadow:
+    var(--shadow),
+    var(--sea-glass-edge-shadow),
+    inset 0 1px 0 var(--frost-dark-rim),
+    inset 0 0 0 1px var(--frost-dark-edge);
   font-size: var(--type-caption);
 }
 
-/* 7 A dialog is paper over dimmed glass. */
+.drag-rail {
+  background-color: var(--drag-rail);
+  border-radius: var(--radius-group);
+}
+
+.drag-card {
+  background-color: var(--drag-card);
+  border-radius: var(--radius-button);
+}
+
 .scrim {
   background-color: var(--scrim);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .frost-dark {
+    background-color: var(--fallback-dark-frost);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .paper,
+  .frost,
+  .glass,
+  .well {
+    box-shadow: none;
+  }
+
+  .frost-dark {
+    background-color: var(--fallback-dark-frost);
+    backdrop-filter: none;
+    box-shadow: none;
+  }
 }
