@@ -29,13 +29,13 @@ const Page = struct {
     }
 };
 
-test "zui reads every sheet with no error, in light and in dark" {
+test "zui reads every sheet with no error, whatever the user prefers" {
     const gpa = std.testing.allocator;
     const sheet = comptime zui.css.imports.embed(Files, meniscus.entry);
     var harness: zui.testing.Harness = .init(gpa, std.testing.io, .{});
     defer harness.deinit();
     const page = try harness.openWindow(Page, .{}, .{ .sheet = sheet });
-    for ([_]zui.css.query.Preferences.Choice{ .{ .color_scheme = .light }, .{ .color_scheme = .dark }, .{ .is_transparency_reduced = true }, .{ .contrast = .more } }) |choice| {
+    for ([_]zui.css.query.Preferences.Choice{ .{ .color_scheme = .light }, .{ .color_scheme = .dark }, .{ .is_transparency_reduced = true }, .{ .contrast = .more }, .{ .color_scheme = .dark, .contrast = .more } }) |choice| {
         page.window.setPreferences(choice);
         try page.settle();
         const diagnostics = page.window.core.sheetDiagnostics();

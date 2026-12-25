@@ -129,7 +129,7 @@ fallbacks.
 |---|---|
 | `prefers-color-scheme: dark` | The tokens take their dark values. |
 | `prefers-reduced-transparency: reduce` | Glass and frost turn solid and lose their blur. |
-| `prefers-contrast: more` | Glass and frost turn solid and lose their blur, and paper and lines get a 1 px edge of the darkest ink. |
+| `prefers-contrast: more` | Glass and frost turn solid and lose their blur, and paper and lines get a 1 px edge of the strongest ink. |
 | `prefers-reduced-motion: reduce` | Controls do not press or fade. Changes apply at once. |
 
 ## Sources

@@ -223,15 +223,23 @@
   }
 }
 
-/* 2.4 High contrast: solid, with a 1 px edge of the darkest ink. */
+/* 2.4 High contrast: solid, with a 1 px edge of the strongest ink. */
 @media (prefers-contrast: more) {
   :root {
     --glass-fill: linear-gradient(#eaf1f6, #eaf1f6);
     --frost-fill: linear-gradient(#f6f8fb, #f6f8fb);
     --frost-color: #f6f8fb;
-    --paper-edge: #2e3436;
-    --line: #2e3436;
+    --paper-edge: var(--ink-strong);
+    --line: var(--ink-strong);
     --glass-blur: none;
     --frost-blur: none;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --glass-fill: linear-gradient(#1d242c, #1d242c);
+    --frost-fill: linear-gradient(#2a323c, #2a323c);
+    --frost-color: #2a323c;
   }
 }
