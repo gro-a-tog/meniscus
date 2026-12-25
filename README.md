@@ -116,7 +116,7 @@ the sheets it imports, such as `meniscus/tokens.css`.
 | `tokens.css` | The colors, shadows, radii, spacing, fonts and type sizes as custom properties on `:root`, with the dark values and the solid fallbacks for reduced transparency and high contrast. |
 | `motion.css` | Durations, easings and the release spring as custom properties, the fades of fills, and the press of `.droplet` and `.tool`. Under reduced motion nothing moves. |
 | `materials.css` | `.wallpaper`, `.glass`, `.glass-utility`, `.line-start`, `.line-end`, `.line-top`, `.line-bottom`, `.paper`, `.paper-empty`, `.well`, `.frost`, `.frost-dark`, `.scrim`. |
-| `type.css` | `.type-ui`, the sizes `.type-page-title`, `.type-title`, `.type-body`, `.type-small`, `.type-caption`, `.type-micro` and `.type-code`, the list label `.type-section`, the inks `.type-secondary`, `.type-tertiary`, `.type-accent` and `.type-danger`, and the weight `.type-strong`. |
+| `type.css` | `.type-ui`, the sizes `.type-page-title`, `.type-title`, `.type-body`, `.type-small`, `.type-caption`, `.type-micro` and `.type-code`, the list label `.type-section`, the inks `.type-secondary`, `.type-tertiary`, `.type-accent` and `.type-danger`, the weight `.type-strong`, and `.type-numeric`, figures of one width for a time or a count. |
 | `controls.css` | `.droplet` with `.danger`, `.neutral`, `.large` and `.circle`. `.tool` with `.on`, `.well`, `.icon`, `.edged` and `.destructive`. `.field` with `.invalid`. `.segments`, and `.segment` with `.on`. `.chip` with `.on`. `.menu-item` with `.destructive`, and `.menu-separator`. `.row` with `.selected`. `.badge` with `.highlight`. `.avatar` with `.tint-0` to `.tint-7`. |
 
 The UI typeface is Inter, which zui embeds, at 14 px with a line height of

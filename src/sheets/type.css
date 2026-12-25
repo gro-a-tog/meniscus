@@ -1,13 +1,12 @@
 /* Meniscus's type, as the mockup sets it: the UI face at 14 px on a line
-   of 1.45 with tabular figures, 12 px for what is quiet, and weight 600
-   for controls and what is selected. Section 5.2 says the rest: weight
-   marks state, and bold means active or selected. */
+   of 1.45, 12 px for what is quiet, and weight 600 for controls and what
+   is selected. Section 5.2 says the rest: weight marks state, and bold
+   means active or selected. */
 
 .type-ui {
   font-family: var(--font-ui);
   font-size: var(--type-body);
   line-height: 1.45;
-  font-variant-numeric: tabular-nums;
 }
 
 .type-page-title {
@@ -42,6 +41,13 @@
   font-size: var(--type-caption);
   font-weight: var(--weight-control);
   color: var(--ink-secondary);
+}
+
+/* A time, a count or a number that runs. The mockup sets all text in
+   tabular figures, but in a font such as Inter these widen the hyphen of
+   a name too. */
+.type-numeric {
+  font-variant-numeric: tabular-nums;
 }
 
 .type-code {
