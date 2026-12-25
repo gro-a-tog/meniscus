@@ -120,6 +120,8 @@
    soft halo of the accent on focus. Its placeholder is quiet ink, and
    what is selected in it stands on the selection's tone. */
 .field {
+  /* A browser and zui give a field a font of its own. */
+  font-family: inherit;
   min-height: var(--target);
   padding: 7px var(--space-10);
   border-radius: var(--radius-field);
