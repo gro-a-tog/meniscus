@@ -1,104 +1,220 @@
-/* Meniscus's tokens as custom properties on the root, which every element
-   inherits. A program's sheet reads them with var() and sets no color of
-   its own.
-
-   The values come from two sources. The owner's mockup "rcodE & rterm ·
-   Meniscus" is the newer, and where it and the design document (working
-   draft v0.5 of 12 December 2026) differ, it wins: the accent, the inks
-   derived from it, the glass, the frost, the paper's shadow, the droplet
-   and the type. The rest, which the mockup does not set, is the
-   document's, and each group names its section.
-
-   Light is the language as drawn. Dark is this package's proposal, since
-   neither source designs a dark theme (section 11.2): paper turns a warm
-   charcoal, glass tints dark, and the inks lighten until they read. The
-   accent keeps its hue in dark but parts by role: what it fills turns
-   deeper and more saturated, and its rings and borders lighter, so that
-   both stand out on charcoal. */
+/* Design tokens as custom properties on the root element.
+   Light is the default surface system; dark derives accent roles and
+   switches materials to River Slate dark and denser Sea Glass. */
 
 :root {
-  /* The accent, which the mockup's picker sets, and what follows from it:
-     the fill under --on-accent, the line of a ring or a border, the ink
-     of what is active, the wash that tints glass and frost, and the tone
-     of a droplet (5.1, "derive ... from the active accent"). A program
-     that changes --accent changes them all. Light fills and draws its
-     lines with the accent itself. */
-  --accent: #357bd4;
+  /* Accent and presets. Changing --accent updates every derived role. */
+  --accent: #3584e4;
+  --accent-blue: #3584e4;
+  --accent-teal: #009192;
+  --accent-green: #329652;
+  --accent-amber: #d58d13;
+  --accent-orange: #d04c25;
+  --accent-rose: #ce4774;
+  --accent-violet: #855cd6;
+  --accent-slate: #607386;
   --accent-fill: var(--accent);
   --accent-line: var(--accent);
-  --accent-ink: color-mix(in srgb, var(--accent) 66%, #10202e);
+  /* Keeps ink contrast >= 4.5:1 across all eight accent presets. */
+  --accent-ink: oklch(from var(--accent) min(0.492, calc(l - 0.121)) calc(c * 0.92) h);
+  --accent-mark: var(--accent);
   --wash: color-mix(in srgb, var(--accent) 14%, transparent);
   --on-accent: #ffffff;
 
-  /* 5.1 Colour, as the mockup draws its page. */
-  --paper: #fffefc;
-  --paper-tab: #eae8e2;
-  --paper-empty: #f5f3ef;
-  --ink: #273442;
-  --ink-strong: #2e3436;
-  --ink-secondary: #46586a;
-  --ink-tertiary: #84898b;
-  --line: #1d32461b;
-  --selection: #d4e3f6;
-  --current-line: #f1f6fc;
+  /* Paper and River Slate (light). */
+  --paper-sand: #f7f5f0;
+  --paper-tab: #e6e2d8;
+  --paper-empty: #efece4;
+  --slate-base: #e9eef0;
+  --slate-face: color-mix(in srgb, var(--slate-base) 95%, var(--accent));
+  --slate-top: color-mix(in srgb, var(--slate-face) 65%, #ffffff);
+  --slate-bottom: color-mix(in srgb, var(--slate-face) 91%, #000000);
+  --slate-border: #c5d1d8;
+  --slate-ink: #232b30;
+  --slate-bevel-light: rgb(255 255 255 / 78%);
+  --slate-bevel-shade: rgb(27 38 44 / 17.2%);
+  --slate-sheen: rgb(255 255 255 / 24.8%);
+  --slate-inactive-base: #dce3e7;
+  --slate-inactive: color-mix(in srgb, var(--slate-inactive-base) 95%, var(--accent));
+  --slate-inactive-border: #cfd8dd;
+  --slate-inactive-ink: #4e5b64;
+  --slate-tuck: rgb(27 38 44 / 24%);
+  --paper: var(--slate-face);
+  --paper-fill:
+    radial-gradient(ellipse 78% 66% at 30% 10%, var(--slate-sheen), transparent 72%),
+    linear-gradient(180deg, var(--slate-top), var(--slate-bottom));
+  --paper-edge: var(--slate-border);
+  --paper-ink: var(--slate-ink);
+  --paper-radius: var(--radius-container);
+  --paper-shadow: 0 10px 32px rgb(0 0 0 / 26%), 0 1.5px 6px rgb(0 0 0 / 20%);
+  --paper-field-fill: #f5f7fa;
+  --paper-field-edge: rgb(130 144 156 / 45%);
+  --paper-line: rgb(0 0 0 / 8%);
+
+  /* Inks and semantic colours. */
+  --ink: #2e3436;
+  --ink-strong: #232b30;
+  --ink-secondary: #656769;
+  --ink-tertiary: #939799;
+  --ink-glass: #4b5052;
+  --ink-glass-secondary: #6e7274;
+  --ink-inverse: #ffffff;
+  --line: rgb(0 0 0 / 10%);
+  --selection: color-mix(in srgb, var(--accent) 20%, #ffffff);
+  --current-line: color-mix(in srgb, var(--paper-sand) 94%, var(--accent));
   --danger: #c01c28;
-  --danger-ink: #781c2d;
-  --danger-tone: #ebccd1;
+  --danger-ink: #c01c28;
+  --danger-tone: #f8e3e4;
   --danger-wash: #f8e3e4;
   --success: #1b7d3b;
   --warning: #9a5f10;
   --terminal: #242424;
+  --terminal-inactive: #1e1e1e;
   --terminal-ink: #e4e4e0;
+  --text-cursor: #183247;
+  --drag-rail: rgb(255 255 255 / 14%);
+  --drag-card: rgb(255 255 255 / 9%);
 
-  /* The small shadow under a selected row, a droplet or a well. */
-  --shadow: 0 2px 5px #253b4b1c;
+  /* Solid fallbacks for reduced transparency and high contrast. */
+  --fallback-glass: #eceef2;
+  --fallback-utility: #e6e9ee;
+  --fallback-frost: #f6f8fb;
+  --fallback-dark-frost: #2e3436;
+  --fallback-edge: #2e3436;
 
-  /* 2.1 Glass: the accent's wash from the upper left over a pale tint,
-     and the blur behind it, where something blurs. */
-  --glass-fill: linear-gradient(135deg, var(--wash), transparent 75%), linear-gradient(#edfafc55, #edfafc55);
-  --glass-utility-fill: linear-gradient(145deg, #ffffff08, var(--wash));
+  /* Sea Glass optics: transmittance 0.75, edge absorption 0.10, rim 0.15. */
+  --sea-glass-light: rgb(255 255 255 / 15%);
+  --sea-glass-edge-near: oklch(from var(--accent) calc(l - 0.14) calc(c * 0.55) h / 22%);
+  --sea-glass-edge-far: oklch(from var(--accent) calc(l - 0.14) calc(c * 0.55) h / 11%);
+  --sea-glass-edge-shadow:
+    inset 0 0 1.8px 0.3px var(--sea-glass-edge-near),
+    inset 0 1px 4.5px 0.8px var(--sea-glass-edge-far);
+  --sea-glass-panel-edge-shadow:
+    inset 0 0 4px 0.6px var(--sea-glass-edge-near),
+    inset 0 1px 10px 1.8px var(--sea-glass-edge-far);
+
+  /* Glass, utility glass, frost, and dark frost. */
+  --glass-base: color-mix(in srgb, #fafaf9 92%, var(--accent));
+  --glass-fill:
+    radial-gradient(ellipse 90% 110% at 30% 10%, var(--sea-glass-light), transparent 72%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--glass-base) 52%, transparent),
+      color-mix(in srgb, var(--glass-base) 64%, transparent)
+    );
+  --glass-utility-fill: linear-gradient(
+    180deg,
+    color-mix(in srgb, color-mix(in srgb, #eceef2 92%, var(--accent)) 27%, transparent),
+    color-mix(in srgb, color-mix(in srgb, #eceef2 92%, var(--accent)) 35%, transparent)
+  );
   --glass-blur: blur(23px) saturate(125%);
-  --glass-shadow: 0 12px 32px #14243430, 0 2px 6px #1424341c, inset 1px 1px 2px #ffffff60;
-
-  /* 2.2 Paper. */
-  --paper-edge: transparent;
-  --paper-radius: 14px;
-  --paper-shadow: 0 6px 18px #192b3c20, 0 1px 4px #192b3c24;
-
-  /* 2.3 Frost: menus and popovers. Dark frost is a tooltip. */
-  --frost-fill: linear-gradient(135deg, var(--wash), transparent 76%), linear-gradient(145deg, #eef7ffbc, #eef4fa77);
-  --frost-color: #edf4f9ed;
+  --glass-shadow:
+    0 12px 32px rgb(0 0 0 / 20%),
+    0 2px 6px rgb(0 0 0 / 16%),
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    inset 0 0 0 1px rgb(0 0 0 / 12%);
+  --frost-base: color-mix(in srgb, #fdfffd 92%, var(--accent));
+  --frost-fill:
+    radial-gradient(ellipse 90% 110% at 30% 10%, var(--sea-glass-light), transparent 72%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--frost-base) 54%, transparent),
+      color-mix(in srgb, var(--frost-base) 66%, transparent)
+    );
+  --frost-color: transparent;
   --frost-blur: blur(18px) saturate(120%);
-  --frost-rim: #ffffff8a;
-  --frost-shadow: 0 3px 5px #00000022, 0 14px 28px #00000033;
-  --frost-dark: #243140;
-  --frost-dark-ink: #ffffff;
+  --frost-rim: rgb(255 255 255 / 80%);
+  --frost-shadow: 0 12px 32px rgb(0 0 0 / 20%), 0 2px 6px rgb(0 0 0 / 16%);
   --frost-hover: color-mix(in srgb, var(--accent) 15%, #ffffffb8);
+  --frost-alert: color-mix(in srgb, var(--frost-base) 88%, transparent);
+  --frost-see-through: color-mix(in srgb, var(--frost-base) 20%, transparent);
+  --frost-dark: color-mix(in srgb, #2e3436 90.4%, var(--accent));
+  --frost-dark-fill:
+    radial-gradient(ellipse 90% 110% at 30% 10%, rgb(255 255 255 / 12%), transparent 72%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--frost-dark) 72%, transparent),
+      color-mix(in srgb, var(--frost-dark) 82%, transparent)
+    );
+  --frost-dark-ink: var(--ink-inverse);
+  --frost-dark-rim: rgb(255 255 255 / 18%);
+  --frost-dark-edge: rgb(0 0 0 / 35%);
 
-  /* 4 The droplet: a tone of the accent with a glint where the light
-     falls, at 32% across and 7% down. */
-  --droplet-tone: color-mix(in srgb, var(--accent) 16%, #e5f2fb);
+  /* Droplets, pebbles, controls, wells, fields, and switches. */
+  --shadow: 0 2px 5px #253b4b1c;
+  --droplet-tone: color-mix(in srgb, var(--accent) 20%, #ffffff);
   --droplet-ink: var(--accent-ink);
-  --droplet-shine: #ffffff56;
-  --droplet-glint: #ffffff5c;
-  --droplet-shadow: 0 1px 5px #20364017;
-
-  /* Fills of a tool, a ghost or a well on glass. */
+  --droplet-neutral-tone: var(--fallback-frost);
+  --droplet-shine: rgb(255 255 255 / 22%);
+  --droplet-glint: rgb(255 255 255 / 32%);
+  --droplet-shadow: 0 1px 6px rgb(0 0 0 / 9%), 0 1px 3px rgb(0 0 0 / 13%);
+  --pebble-hover-shadow: 0 2px 6px #182a3814;
+  --pebble-press-shadow: 0 1px 3px #182a3824;
+  --pebble-selected-shadow: 0 2px 6px #182a3818;
+  --pebble-raised-shadow: 0 1px 3px #182a3818;
+  --pebble-hover-light: rgb(255 255 255 / 22%);
+  --pebble-press-light: rgb(255 255 255 / 14%);
+  --pebble-selected-top: color-mix(in srgb, color-mix(in srgb, #eceef2 80%, var(--accent)) 25%, transparent);
+  --pebble-selected-bottom: color-mix(in srgb, color-mix(in srgb, #eceef2 80%, var(--accent)) 32.1%, transparent);
+  --pebble-raised-top: color-mix(in srgb, var(--glass-base) 24%, transparent);
+  --pebble-raised-bottom: color-mix(in srgb, var(--glass-base) 31%, transparent);
+  --pebble-fallback-hover: color-mix(in srgb, var(--fallback-utility) 92%, var(--accent));
+  --pebble-fallback-press: color-mix(in srgb, var(--fallback-utility) 86%, var(--accent));
+  --pebble-fallback-selected: color-mix(in srgb, var(--fallback-utility) 78%, var(--accent));
+  --pebble-fallback-selected-hover: color-mix(in srgb, var(--fallback-utility) 74%, var(--accent));
+  --pebble-fallback-selected-press: color-mix(in srgb, var(--fallback-utility) 70%, var(--accent));
   --tool-hover: #ffffff4d;
   --tool-active: #8eb3d577;
   --tool-on: #ffffff69;
-  --well: #ffffff45;
-  --selected: #ffffffbe;
+  --well: color-mix(in srgb, var(--glass-base) 24%, transparent);
+  --selected: #ffffffd1;
+  --widget-fill: color-mix(in srgb, #233b4c15 90%, rgb(46 52 54 / 8.2%));
+  --segments-track: #233b4c15;
+  --segment-chosen: #f0f6f8d9;
+  --segment-ink: #173e59;
+  --field-fill: color-mix(in srgb, var(--paper) 90%, var(--accent));
+  --field-shadow: 0 1px 3px #182a3818;
+  --track-off: rgb(0 0 0 / 10%);
+  --track-shadow: 0 1px 1px #2036403a;
+  --liquid-start: color-mix(in srgb, var(--accent-fill) 82%, #285673);
+  --liquid-end: color-mix(in srgb, var(--accent-fill) 65%, #82c4c8);
+  --bead-fill: rgb(255 255 255 / 94%);
+  --bead-top: rgb(255 255 255 / 98%);
+  --bead-edge: rgb(0 0 0 / 13%);
+  --bead-shadow: 0 1px 1.5px rgb(0 0 0 / 13%);
+  --bead-press-shadow: 0 0.5px 1px rgb(0 0 0 / 13%);
 
-  /* 3 Shape language, as the mockup rounds it. */
+  /* Gradient surface images; kept non-empty in preference overrides. */
+  --well-fill:
+    radial-gradient(ellipse 90% 110% at 30% 10%, var(--sea-glass-light), transparent 72%),
+    linear-gradient(180deg, var(--pebble-raised-top), var(--pebble-raised-bottom));
+  --field-surface-image: linear-gradient(var(--field-fill), var(--field-fill));
+  --droplet-surface-image:
+    radial-gradient(ellipse 64% 48% at 32% 7%, var(--droplet-glint), transparent 70%),
+    linear-gradient(180deg, var(--droplet-shine), transparent 55%);
+  --bead-image: linear-gradient(180deg, var(--bead-top), var(--bead-fill));
+  --liquid-image: linear-gradient(90deg, var(--liquid-start), var(--liquid-end));
+
+  /* Mineral tones. */
+  --tone-slate: #6c7d8a;
+  --tone-ocean: #3a7ca5;
+  --tone-sage: #4e9a81;
+  --tone-amber: #ba883e;
+  --tone-rose: #b85c66;
+  --tone-plum: #84689e;
+  --tone-graphite: #34424c;
+
+  /* Radii. */
+  --radius-min: 6px;
   --radius-chip: 8px;
   --radius-button: 10px;
   --radius-field: 11px;
   --radius-group: 14px;
   --radius-container: 16px;
+  --radius-pill: 999px;
   --radius-check: 5px;
 
-  /* 5.3 Spacing steps and targets. */
+  /* Spacing and hit targets. */
   --space-4: 4px;
   --space-6: 6px;
   --space-8: 8px;
@@ -107,33 +223,38 @@
   --space-14: 14px;
   --space-18: 18px;
   --space-24: 24px;
-  --target: 32px;
+  --panel-padding: 16px;
+  --target: 30px;
   --target-least: 28px;
 
-  /* 5.2 Type, as the mockup sets it: Inter at 14 px on a line of 1.45,
-     12 px for what is quiet, weight 600 for controls and selections. */
-  --font-ui: Inter, "Adwaita Sans", system-ui, sans-serif;
+  /* Typography. */
+  --font-ui: Inter, system-ui, sans-serif;
+  --font-serif: serif;
   --font-code: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+  --font-emoji: "Noto Color Emoji", emoji;
+  --type-hero: 26px;
+  --type-page-title: 18px;
+  --type-heading: 17px;
+  --type-title: 16px;
+  --type-toast-summary: 15px;
   --type-body: 14px;
   --type-small: 13px;
   --type-caption: 12px;
   --type-micro: 11px;
-  --type-title: 16px;
-  --type-page-title: 18px;
   --type-code: 13px;
+  --weight-medium: 500;
   --weight-control: 600;
   --weight-menu: 450;
 
-  /* 8 Focus: a 2 px ring of the accent's line, 3 px out. */
-  --focus-ring: var(--accent-line);
-  --focus-halo: 0 0 8px var(--wash), 0 0 3px var(--accent-line);
-
-  /* 7 The dimmed glass under a dialog. */
+  /* Focus ring and scrim. */
+  --focus-width: 2px;
+  --focus-gap: 3px;
+  --focus-ring: color-mix(in srgb, var(--accent-line) 60%, transparent);
+  --focus-input-ring: color-mix(in srgb, var(--accent-line) 22%, transparent);
+  --focus-halo: 0 0 0 2px var(--focus-input-ring);
   --scrim: rgb(36 49 64 / 30%);
 
-  /* The program's own wallpaper, where nothing behind the window is
-     blurred, so that glass has something to tint: the mockup lies on a
-     misty blue landscape, which soft blobs over a blue-gray stand for. */
+  /* Fallback wallpaper layer under window glass. */
   --wallpaper-base: #b9c9da;
   --wallpaper-a: #e3ecf5;
   --wallpaper-b: rgb(120 150 186 / 70%);
@@ -142,21 +263,45 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* The picker's hue, deeper and more saturated where it fills, so that
-       white on it reads; lighter where it draws a ring or a border, so
-       that the line stands 3:1 on paper and on glass. */
     --accent-fill: oklch(from var(--accent) calc(l - 0.08) calc(c * 1.3) h);
     --accent-line: oklch(from var(--accent) calc(l + 0.08) c h);
     --accent-ink: color-mix(in srgb, var(--accent) 45%, #ffffff);
+    --accent-mark: var(--accent-line);
     --wash: color-mix(in srgb, var(--accent-fill) 24%, transparent);
-    --paper: #26292d;
-    --paper-tab: #1f2225;
-    --paper-empty: #222428;
+
+    /* River Slate (dark). */
+    --slate-base: #20262b;
+    --slate-face: color-mix(in srgb, var(--slate-base) 95%, var(--accent));
+    --slate-top: color-mix(in srgb, var(--slate-face) 96%, #ffffff);
+    --slate-bottom: color-mix(in srgb, var(--slate-face) 93%, #000000);
+    --slate-border: #323d45;
+    --slate-ink: #e6ecef;
+    --slate-bevel-light: rgb(255 255 255 / 26%);
+    --slate-bevel-shade: rgb(27 38 44 / 15.1%);
+    --slate-sheen: rgb(255 255 255 / 11.4%);
+    --slate-inactive-base: #181d21;
+    --slate-inactive: color-mix(in srgb, var(--slate-inactive-base) 95%, var(--accent));
+    --slate-inactive-border: #262f36;
+    --slate-inactive-ink: #9aa8b2;
+    --slate-tuck: rgb(0 0 0 / 40%);
+    --paper: var(--slate-face);
+    --paper-tab: var(--slate-inactive);
+    --paper-empty: #1c2126;
+    --paper-edge: var(--slate-border);
+    --paper-ink: var(--slate-ink);
+    --paper-field-fill: #1b2126;
+    --paper-field-edge: rgb(255 255 255 / 14%);
+    --paper-line: rgb(255 255 255 / 10%);
+    --paper-shadow: 0 12px 34px rgb(0 0 0 / 52%), 0 2px 8px rgb(0 0 0 / 44%);
+
+    /* Inks and semantic colours (dark). */
     --ink: #e3e8ee;
     --ink-strong: #f1f3f5;
     --ink-secondary: #a5b1bd;
     --ink-tertiary: #7d8790;
-    --line: #ffffff17;
+    --ink-glass: #cdd6df;
+    --ink-glass-secondary: #9aa8b2;
+    --line: rgb(255 255 255 / 10%);
     --selection: color-mix(in srgb, var(--accent-fill) 45%, transparent);
     --current-line: color-mix(in srgb, var(--accent-fill) 12%, transparent);
     --danger: #ff7b85;
@@ -165,35 +310,101 @@
     --danger-wash: rgb(192 28 40 / 26%);
     --success: #57e389;
     --warning: #f8c561;
+    --text-cursor: #e6ecef;
+    --drag-rail: rgb(255 255 255 / 10%);
+    --drag-card: rgb(255 255 255 / 7%);
     --shadow: 0 2px 5px #00000040;
 
-    --glass-fill: linear-gradient(135deg, var(--wash), transparent 75%), linear-gradient(#1b232ccc, #1b232ccc);
-    --glass-utility-fill: linear-gradient(145deg, #ffffff05, var(--wash));
-    --glass-shadow: 0 12px 32px #00000060, 0 2px 6px #00000040, inset 1px 1px 2px #ffffff14;
+    /* Solid fallbacks (dark). */
+    --fallback-glass: #1d242c;
+    --fallback-utility: #222a33;
+    --fallback-frost: #2a323c;
+    --fallback-dark-frost: #161b20;
+    --fallback-edge: #e6ecef;
 
-    --paper-shadow: 0 6px 18px #00000055, 0 1px 4px #00000060;
+    /* Sea Glass optics (dark): denser tint and stronger edge absorption. */
+    --sea-glass-light: rgb(255 255 255 / 10%);
+    --sea-glass-edge-near: oklch(from var(--accent-fill) calc(l - 0.18) calc(c * 0.75) h / 42%);
+    --sea-glass-edge-far: oklch(from var(--accent-fill) calc(l - 0.18) calc(c * 0.75) h / 26%);
 
-    --frost-fill: linear-gradient(135deg, var(--wash), transparent 76%), linear-gradient(145deg, #2a3440d0, #232c36b0);
-    --frost-color: #29323ced;
-    --frost-rim: #ffffff2e;
-    --frost-shadow: 0 3px 5px #00000055, 0 14px 28px #00000066;
-    --frost-dark: #0f161e;
+    --glass-base: color-mix(in srgb, #1b232c 90%, var(--accent-fill));
+    --glass-fill:
+      radial-gradient(ellipse 90% 110% at 30% 10%, var(--sea-glass-light), transparent 72%),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--glass-base) 68%, transparent),
+        color-mix(in srgb, var(--glass-base) 78%, transparent)
+      );
+    --glass-utility-fill: linear-gradient(
+      180deg,
+      color-mix(in srgb, color-mix(in srgb, #222a33 90%, var(--accent-fill)) 38%, transparent),
+      color-mix(in srgb, color-mix(in srgb, #222a33 90%, var(--accent-fill)) 48%, transparent)
+    );
+    --glass-shadow:
+      0 12px 32px rgb(0 0 0 / 52%),
+      0 2px 6px rgb(0 0 0 / 40%),
+      inset 0 1px 0 rgb(255 255 255 / 14%),
+      inset 0 0 0 1px rgb(255 255 255 / 10%);
+    --frost-base: color-mix(in srgb, #26303a 90%, var(--accent-fill));
+    --frost-fill:
+      radial-gradient(ellipse 90% 110% at 30% 10%, var(--sea-glass-light), transparent 72%),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--frost-base) 72%, transparent),
+        color-mix(in srgb, var(--frost-base) 82%, transparent)
+      );
+    --frost-rim: rgb(255 255 255 / 18%);
+    --frost-shadow: 0 12px 32px rgb(0 0 0 / 52%), 0 2px 6px rgb(0 0 0 / 44%);
     --frost-hover: color-mix(in srgb, var(--accent-fill) 35%, #ffffff14);
+    --frost-alert: color-mix(in srgb, var(--frost-base) 92%, transparent);
+    --frost-see-through: color-mix(in srgb, var(--frost-base) 28%, transparent);
+    --frost-dark: color-mix(in srgb, #161b20 90.4%, var(--accent-fill));
+    --frost-dark-fill:
+      radial-gradient(ellipse 90% 110% at 30% 10%, rgb(255 255 255 / 10%), transparent 72%),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--frost-dark) 82%, transparent),
+        color-mix(in srgb, var(--frost-dark) 90%, transparent)
+      );
+    --frost-dark-edge: rgb(255 255 255 / 12%);
 
+    /* Droplets, pebbles, controls, wells, and switches (dark). */
     --droplet-tone: color-mix(in srgb, var(--accent-fill) 80%, #1f2a36);
     --droplet-ink: color-mix(in srgb, var(--accent) 20%, #ffffff);
-    --droplet-shine: #ffffff22;
-    --droplet-glint: #ffffff2a;
-    --droplet-shadow: 0 1px 5px #00000050;
-
+    --droplet-neutral-tone: var(--fallback-frost);
+    --droplet-shine: rgb(255 255 255 / 14%);
+    --droplet-glint: rgb(255 255 255 / 18%);
+    --droplet-shadow: 0 1px 6px rgb(0 0 0 / 32%), 0 1px 3px rgb(0 0 0 / 40%);
+    --pebble-hover-shadow: 0 2px 6px rgb(0 0 0 / 28%);
+    --pebble-press-shadow: 0 1px 3px rgb(0 0 0 / 36%);
+    --pebble-selected-shadow: 0 2px 6px rgb(0 0 0 / 32%);
+    --pebble-raised-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+    --pebble-hover-light: rgb(255 255 255 / 12%);
+    --pebble-press-light: rgb(255 255 255 / 8%);
+    --pebble-selected-top: color-mix(in srgb, color-mix(in srgb, #222a33 80%, var(--accent-fill)) 50%, transparent);
+    --pebble-selected-bottom: color-mix(in srgb, color-mix(in srgb, #222a33 80%, var(--accent-fill)) 59.1%, transparent);
+    --pebble-raised-top: color-mix(in srgb, var(--glass-base) 32%, transparent);
+    --pebble-raised-bottom: color-mix(in srgb, var(--glass-base) 40%, transparent);
     --tool-hover: #ffffff17;
     --tool-active: #ffffff0d;
     --tool-on: #ffffff1c;
-    --well: #ffffff12;
+    --well: color-mix(in srgb, var(--glass-base) 32%, transparent);
     --selected: #ffffff24;
+    --widget-fill: rgb(255 255 255 / 10%);
+    --segments-track: rgb(255 255 255 / 10%);
+    --segment-chosen: rgb(255 255 255 / 18%);
+    --segment-ink: #e6ecef;
+    --field-fill: color-mix(in srgb, var(--paper) 90%, var(--accent-fill));
+    --field-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+    --track-off: rgb(255 255 255 / 14%);
+    --track-shadow: 0 1px 1px rgb(0 0 0 / 36%);
+    --bead-fill: rgb(255 255 255 / 92%);
+    --bead-top: rgb(255 255 255 / 98%);
+    --bead-edge: rgb(0 0 0 / 28%);
+    --bead-shadow: 0 1px 1.5px rgb(0 0 0 / 32%);
+    --bead-press-shadow: 0 0.5px 1px rgb(0 0 0 / 32%);
 
     --scrim: rgb(0 0 0 / 45%);
-
     --wallpaper-base: #1a2230;
     --wallpaper-a: #2c3d52;
     --wallpaper-b: rgb(20 30 44 / 80%);
@@ -201,37 +412,63 @@
   }
 }
 
-/* 2.4 Reduced transparency: every material turns solid, and nothing moves
-   in the layout. The mockup's solid glass is #eaf1f6. */
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --glass-fill: linear-gradient(#eaf1f6, #eaf1f6);
-    --glass-utility-fill: linear-gradient(#e3ebf2, #e3ebf2);
+    --glass-fill: linear-gradient(var(--fallback-glass), var(--fallback-glass));
+    --glass-utility-fill: linear-gradient(var(--fallback-utility), var(--fallback-utility));
     --glass-blur: none;
-    --frost-fill: linear-gradient(#f6f8fb, #f6f8fb);
-    --frost-color: #f6f8fb;
+    --frost-fill: linear-gradient(var(--fallback-frost), var(--fallback-frost));
+    --frost-color: var(--fallback-frost);
     --frost-blur: none;
+    --frost-dark-fill: linear-gradient(var(--fallback-dark-frost), var(--fallback-dark-frost));
+    --frost-alert: var(--fallback-frost);
+    --frost-see-through: var(--fallback-frost);
+    --field-fill: var(--paper-field-fill);
+    --well-fill: linear-gradient(var(--fallback-utility), var(--fallback-utility));
+    --field-surface-image: linear-gradient(var(--field-fill), var(--field-fill));
+    --droplet-surface-image: linear-gradient(transparent, transparent);
+    --bead-image: linear-gradient(var(--bead-fill), var(--bead-fill));
+    --sea-glass-edge-near: transparent;
+    --sea-glass-edge-far: transparent;
+    --widget-fill: color-mix(in srgb, var(--fallback-utility) 92%, var(--ink));
+    --bead-fill: #ffffff;
   }
 }
 
-@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
-  :root {
-    --glass-fill: linear-gradient(#1d242c, #1d242c);
-    --glass-utility-fill: linear-gradient(#222a33, #222a33);
-    --frost-fill: linear-gradient(#2a323c, #2a323c);
-    --frost-color: #2a323c;
-  }
-}
-
-/* 2.4 High contrast: solid, with a 1 px edge of the darkest ink. */
 @media (prefers-contrast: more) {
   :root {
-    --glass-fill: linear-gradient(#eaf1f6, #eaf1f6);
-    --frost-fill: linear-gradient(#f6f8fb, #f6f8fb);
-    --frost-color: #f6f8fb;
-    --paper-edge: #2e3436;
-    --line: #2e3436;
+    --glass-fill: linear-gradient(var(--fallback-glass), var(--fallback-glass));
+    --glass-utility-fill: linear-gradient(var(--fallback-utility), var(--fallback-utility));
     --glass-blur: none;
+    --frost-fill: linear-gradient(var(--fallback-frost), var(--fallback-frost));
+    --frost-color: var(--fallback-frost);
     --frost-blur: none;
+    --frost-dark-fill: linear-gradient(var(--fallback-dark-frost), var(--fallback-dark-frost));
+    --frost-alert: var(--fallback-frost);
+    --frost-see-through: var(--fallback-frost);
+    --field-fill: var(--paper);
+    --paper-fill: linear-gradient(var(--paper), var(--paper));
+    --well-fill: linear-gradient(var(--fallback-utility), var(--fallback-utility));
+    --field-surface-image: linear-gradient(var(--field-fill), var(--field-fill));
+    --droplet-surface-image: linear-gradient(transparent, transparent);
+    --bead-image: linear-gradient(var(--bead-fill), var(--bead-fill));
+    --liquid-image: linear-gradient(var(--accent-fill), var(--accent-fill));
+    --paper-edge: var(--fallback-edge);
+    --slate-border: var(--fallback-edge);
+    --slate-inactive-border: var(--fallback-edge);
+    --line: var(--fallback-edge);
+    --paper-line: var(--fallback-edge);
+    --paper-shadow: 0 0 0 transparent;
+    --frost-shadow: 0 0 0 transparent;
+    --glass-shadow: 0 0 0 transparent;
+    --droplet-shadow: 0 0 0 transparent;
+    --shadow: 0 0 0 transparent;
+    --slate-bevel-light: transparent;
+    --slate-bevel-shade: transparent;
+    --sea-glass-edge-near: transparent;
+    --sea-glass-edge-far: transparent;
+    --focus-ring: var(--accent-line);
+    --widget-fill: color-mix(in srgb, var(--fallback-utility) 92%, var(--ink));
+    --bead-fill: #ffffff;
   }
 }
