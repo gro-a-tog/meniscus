@@ -1,13 +1,9 @@
-/* Meniscus, a design language, as standard CSS for any program whose CSS
-   engine reads it. Its sources are the owner's mockup "rcodE & rterm ·
-   Meniscus", which wins where the two differ, and the design document at
-   https://github.com/retblast/rshell/tree/main/docs/design/meniscus,
-   working draft v0.5 of 12 December 2026. Every number here is theirs
-   unless a comment says this package proposes it.
+/* Meniscus design language as standard CSS. The canonical source is
+   https://github.com/retblast/meniscus.
 
-   Import this sheet for the whole language, or one of the sheets it
-   imports for a part. A program styles its elements with the classes the
-   sheets define and reads the tokens with var(). */
+   Import this sheet for the whole language, or import an individual
+   sheet for a subset. Sheets keep this import order so tokens, motion,
+   and materials are declared before type and controls. */
 
 @import "tokens.css";
 @import "motion.css";

@@ -9,12 +9,12 @@ holds the rules the code cannot tell you.
 
 ## Where Meniscus comes from
 
-Meniscus is a design language at
-`https://github.com/retblast/rshell/tree/main/docs/design/meniscus`, a
-working draft, cleared for use here on 2026-12-16. A mockup that is not
-published, "rcodE & rterm · Meniscus", is newer than the rshell documents,
-and where the two differ it wins: the sheets take its materials, tokens,
-controls and motion, not the layout of its editor and terminal.
+Meniscus is a design language at `https://github.com/retblast/meniscus`, its
+canonical repository. The earlier working draft at
+`https://github.com/retblast/rshell/tree/main/docs/design/meniscus` was cleared
+for use here on 2026-12-16. Where the draft and the canonical repository
+differ, `retblast/meniscus` wins: the sheets take its materials, tokens,
+controls and motion, not the layout of any one app.
 
 ## Standard CSS, drawn by zui's engine
 
