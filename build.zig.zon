@@ -6,8 +6,8 @@
     .dependencies = .{
         // For the test of the sheets alone.
         .zui = .{
-            .url = "git+https://github.com/gro-a-tog/zui#c94f9db0f1a1a188095d9d2b653e0f37cd8503f7",
-            .hash = "zui-0.0.0-KHwaPH5JOAHKsXz8r5KMjU2M50P1EKPjiMtcS1pU3i-i",
+            .url = "git+https://github.com/gro-a-tog/zui#48b79aa89f3d99d0ba506ffdd93c5edc7900412f",
+            .hash = "zui-0.0.0-KHwaPF8wQQGJYWWTjNObbdXEGZAX1PNC7iAXpzzOXfnc",
             .lazy = true,
         },
     },
