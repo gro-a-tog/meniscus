@@ -121,6 +121,56 @@
   font-size: var(--type-caption);
 }
 
+/* A popover of `.frost` or `.frost-dark` that opened from a control points
+   at it with a nub, 22px wide and 9px high. It stands outside of the box,
+   above it or, with `.below`, under it. `--nub-at` is the place of its tip
+   from the left, at least 11px clear of each rounded corner. */
+.nub {
+  --nub-at: 50%;
+  --nub-corner: var(--radius-container);
+  border-width: 0;
+  background-position: 0 -9px;
+  background-size: 100% calc(100% + 9px);
+  border-shape: shape(
+      from var(--nub-corner) 0,
+      hline to calc(var(--nub-at) - 11px),
+      curve by 11px -9px with 6px 0 / 7.8px -9px,
+      curve by 11px 9px with 3.2px 0 / 5px 9px,
+      hline to calc(100% - var(--nub-corner)),
+      arc by var(--nub-corner) var(--nub-corner) of var(--nub-corner) cw,
+      vline to calc(100% - var(--nub-corner)),
+      arc by calc(-1 * var(--nub-corner)) var(--nub-corner) of var(--nub-corner) cw,
+      hline to var(--nub-corner),
+      arc by calc(-1 * var(--nub-corner)) calc(-1 * var(--nub-corner)) of var(--nub-corner) cw,
+      vline to var(--nub-corner),
+      arc by var(--nub-corner) calc(-1 * var(--nub-corner)) of var(--nub-corner) cw,
+      close
+    ) border-box;
+}
+
+.nub.below {
+  background-position: 0 0;
+  border-shape: shape(
+      from var(--nub-corner) 0,
+      hline to calc(100% - var(--nub-corner)),
+      arc by var(--nub-corner) var(--nub-corner) of var(--nub-corner) cw,
+      vline to calc(100% - var(--nub-corner)),
+      arc by calc(-1 * var(--nub-corner)) var(--nub-corner) of var(--nub-corner) cw,
+      hline to calc(var(--nub-at) + 11px),
+      curve by -11px 9px with -6px 0 / -7.8px 9px,
+      curve by -11px -9px with -3.2px 0 / -5px -9px,
+      hline to var(--nub-corner),
+      arc by calc(-1 * var(--nub-corner)) calc(-1 * var(--nub-corner)) of var(--nub-corner) cw,
+      vline to var(--nub-corner),
+      arc by var(--nub-corner) calc(-1 * var(--nub-corner)) of var(--nub-corner) cw,
+      close
+    ) border-box;
+}
+
+.nub.frost-dark {
+  --nub-corner: var(--radius-chip);
+}
+
 .drag-rail {
   background-color: var(--drag-rail);
   border-radius: var(--radius-group);

@@ -186,7 +186,15 @@ const Page = struct {
         emitOne(ui, "row-secondary");
         emitOne(ui, "row-trailing");
         ui.close(row);
+        const strip = ui.open(.{ .classes = comptime &.{.named("tab-strip")} });
         emitTwo(ui, "tab", "selected", "tab-selected");
+        emitOne(ui, "tab");
+        emitTwo(ui, "tab", "selected", "tab-selected-later");
+        ui.close(strip);
+        emitOne(ui, "tab-panel");
+        emitTwo(ui, "frost", "nub", "nub");
+        const below = ui.open(.{ .classes = comptime &.{ .named("frost-dark"), .named("nub"), .named("below") } });
+        ui.close(below);
         emitTwo(ui, "osd", "accent", "osd-accent");
         emitTwo(ui, "osd", "danger", "osd-danger");
         const day = ui.open(.{ .classes = comptime &.{ .named("calendar-day"), .named("today"), .named("selected") } });

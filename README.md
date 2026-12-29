@@ -30,10 +30,12 @@ newer one. A program that takes meniscus also takes zui, as
   and a press tilts the control at the point pressed.
 - **Frost and overlays.** Menus, alerts, popovers and panels (`.frost`,
   `.frost-see-through`, `.panel`, `.frost-dark`, `.scrim`), plus `.osd`,
-  `.tooltip`, `.toast`, `.dock-tile`, `.drag-rail` and `.drag-card`.
+  `.tooltip`, `.toast`, `.dock-tile`, `.drag-rail` and `.drag-card`. A
+  popover with `.nub` points at the control that opened it.
 - **Controls.** Tool buttons, sliders, level and loading bars, switches,
   toggle rows, text fields, segmented controls, chips, menu items, list
   rows, folder and grouped tabs, calendar grids, count badges and avatars.
+  A folder's selected tab and its panel are one outline.
 - **Tokens.** The colors, shadows, radii, spacing and type sizes are
   custom properties. Setting `--accent` recolors everything that derives
   from it.
@@ -121,7 +123,7 @@ the sheets it imports, such as `meniscus/tokens.css`.
 | `grain.css` | The grain of River Slate as `--paper-grain`, one tile for the light and one for the dark. `tools/grain.zig` writes this sheet. |
 | `tokens.css` | The colors (including River Slate and 8 accent presets), shadows, radii, spacing, fonts and type sizes as custom properties on `:root`, with dark values and solid fallbacks for reduced transparency and high contrast (in both light and dark). |
 | `motion.css` | Durations, easings, critically damped press/switch springs and the underdamped fluid slider spring as custom properties, fill fades, press feedback and overlay/loading keyframes. `--light-x` and `--light-y` are where the light stands over a control, from 0 to 1. `--press-depth`, `--press-turn` and `--press-lean` say how a press tilts it. Under reduced motion nothing moves. |
-| `materials.css` | `.wallpaper`, `.glass`, `.glass-utility`, `.glass-bar`, `.line-start`, `.line-end`, `.line-top`, `.line-bottom`, `.paper`, `.paper-sand`, `.paper-empty`, `.well` (with `.interactive`, `.well-header`, `.well-title`, `.well-value`), `.frost` (with `.alert`), `.frost-see-through`, `.panel` (with `.pressable`), `.frost-dark`, `.scrim`, `.drag-rail`, `.drag-card`. |
+| `materials.css` | `.wallpaper`, `.glass`, `.glass-utility`, `.glass-bar`, `.line-start`, `.line-end`, `.line-top`, `.line-bottom`, `.paper`, `.paper-sand`, `.paper-empty`, `.well` (with `.interactive`, `.well-header`, `.well-title`, `.well-value`), `.frost` (with `.alert`), `.frost-see-through`, `.panel` (with `.pressable`), `.frost-dark`, `.nub` on a frost (with `.below`, and `--nub-at` for the place of its tip), `.scrim`, `.drag-rail`, `.drag-card`. |
 | `type.css` | `.type-ui`, `.type-serif`, `.type-emoji`, `.type-tabular`, the sizes `.type-hero`, `.type-page-title`, `.type-title`, `.type-heading`, `.type-body`, `.type-toast-summary`, `.type-small`, `.type-caption`, `.type-micro` and `.type-code`, the list label `.type-section`, the inks `.type-secondary`, `.type-tertiary`, `.type-glass`, `.type-glass-secondary`, `.type-inverse`, `.type-accent`, `.type-danger`, `.type-success` and `.type-warning`, and the weights `.type-medium` and `.type-strong`. |
 | `controls.css` | `.pebble` (with `.circle`, `.rounded`, `.chip`, `.raised`, `.selected`, `.accent`, `.neutral`, `.danger`, `.tone-slate`..`.tone-graphite` and nested `.face`). `.droplet` (with `.danger`, `.neutral`, `.large`, `.small` and `.circle`). `.tool` (with `.on`, `.well`, `.icon`, `.edged` and `.destructive`). `.widget` (with `.compact` and `.widget-meta`). `.slider`, `.level`, `.loading-bar`, `.switch`, `.toggle-row`. `.field` (with `.invalid`). `.segments`, `.segment` (with `.on`), `.chip` (with `.on`). `.menu-item` (with `.destructive`), `.menu-separator`. `.row` (with `.selected`, `.tile`, `.passive`, `.row-secondary`, `.row-trailing`). `.tab-strip`, `.tab` (with `.selected`), `.tab-panel`, `.tab-group`, `.tab-pane`, `.tab-separator`, `.tab-close`, `.terminal`. `.osd` (with `.accent`, `.danger`), `.tooltip`, `.toast` (with `.toast-app`, `.toast-summary`, `.toast-body`, `.toast-actions`). `.dock-tile`, `.dock-dot`. `.calendar-grid`, `.calendar-weekday`, `.calendar-day` (with `.today`, `.selected`), `.calendar-dot`. `.badge` (with `.highlight`). `.avatar` (with `.tint-0` to `.tint-7`). |
 
@@ -175,7 +177,6 @@ Standard CSS and zui's engine cannot express every part of `retblast/meniscus`
 - Dynamic backdrop WCAG contrast solving against live desktop imagery.
 - `meniscus_material_manager_v1` compositor optical stacking, bevel refraction
   and chromatic fringe.
-- Concave Bézier folder-tab ear and popover-nub polygons.
 - Live velocity-carrying spring interrupts and multi-spring fluid caustic or
   pinch overlays.
 - Output beyond 8-bit sRGB.
