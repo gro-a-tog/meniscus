@@ -2,7 +2,7 @@
     .name = .meniscus,
     .version = "0.0.0",
     .fingerprint = 0xf9c1a56987beb2c5, // Changing this has security and trust implications.
-    .minimum_zig_version = "0.18.0-dev.2034+ae71867f6",
+    .minimum_zig_version = "0.18.0-dev.2036+f914f9f60",
     .dependencies = .{
         // For the test of the sheets alone.
         .zui = .{
