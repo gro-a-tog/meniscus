@@ -26,7 +26,8 @@ newer one. A program that takes meniscus also takes zui, as
 - **Pebble, droplet, widget and well.** Tactile raised/selected/toned
   `.pebble` buttons with nested `.face` highlights, `.droplet` primary
   actions, flush tinted `.widget` status stadium pills and raised sea-glass
-  `.well` Pebble containers.
+  `.well` Pebble containers. The light on a control follows the pointer,
+  and a press tilts the control at the point pressed.
 - **Frost and overlays.** Menus, alerts, popovers and panels (`.frost`,
   `.frost-see-through`, `.panel`, `.frost-dark`, `.scrim`), plus `.osd`,
   `.tooltip`, `.toast`, `.dock-tile`, `.drag-rail` and `.drag-card`.
@@ -119,7 +120,7 @@ the sheets it imports, such as `meniscus/tokens.css`.
 | `meniscus.css` | Imports the others, in the order below. |
 | `grain.css` | The grain of River Slate as `--paper-grain`, one tile for the light and one for the dark. `tools/grain.zig` writes this sheet. |
 | `tokens.css` | The colors (including River Slate and 8 accent presets), shadows, radii, spacing, fonts and type sizes as custom properties on `:root`, with dark values and solid fallbacks for reduced transparency and high contrast (in both light and dark). |
-| `motion.css` | Durations, easings, critically damped press/switch springs and the underdamped fluid slider spring as custom properties, fill fades, press feedback and overlay/loading keyframes. Under reduced motion nothing moves. |
+| `motion.css` | Durations, easings, critically damped press/switch springs and the underdamped fluid slider spring as custom properties, fill fades, press feedback and overlay/loading keyframes. `--light-x` and `--light-y` are where the light stands over a control, from 0 to 1. `--press-depth`, `--press-turn` and `--press-lean` say how a press tilts it. Under reduced motion nothing moves. |
 | `materials.css` | `.wallpaper`, `.glass`, `.glass-utility`, `.glass-bar`, `.line-start`, `.line-end`, `.line-top`, `.line-bottom`, `.paper`, `.paper-sand`, `.paper-empty`, `.well` (with `.interactive`, `.well-header`, `.well-title`, `.well-value`), `.frost` (with `.alert`), `.frost-see-through`, `.panel` (with `.pressable`), `.frost-dark`, `.scrim`, `.drag-rail`, `.drag-card`. |
 | `type.css` | `.type-ui`, `.type-serif`, `.type-emoji`, `.type-tabular`, the sizes `.type-hero`, `.type-page-title`, `.type-title`, `.type-heading`, `.type-body`, `.type-toast-summary`, `.type-small`, `.type-caption`, `.type-micro` and `.type-code`, the list label `.type-section`, the inks `.type-secondary`, `.type-tertiary`, `.type-glass`, `.type-glass-secondary`, `.type-inverse`, `.type-accent`, `.type-danger`, `.type-success` and `.type-warning`, and the weights `.type-medium` and `.type-strong`. |
 | `controls.css` | `.pebble` (with `.circle`, `.rounded`, `.chip`, `.raised`, `.selected`, `.accent`, `.neutral`, `.danger`, `.tone-slate`..`.tone-graphite` and nested `.face`). `.droplet` (with `.danger`, `.neutral`, `.large`, `.small` and `.circle`). `.tool` (with `.on`, `.well`, `.icon`, `.edged` and `.destructive`). `.widget` (with `.compact` and `.widget-meta`). `.slider`, `.level`, `.loading-bar`, `.switch`, `.toggle-row`. `.field` (with `.invalid`). `.segments`, `.segment` (with `.on`), `.chip` (with `.on`). `.menu-item` (with `.destructive`), `.menu-separator`. `.row` (with `.selected`, `.tile`, `.passive`, `.row-secondary`, `.row-trailing`). `.tab-strip`, `.tab` (with `.selected`), `.tab-panel`, `.tab-group`, `.tab-pane`, `.tab-separator`, `.tab-close`, `.terminal`. `.osd` (with `.accent`, `.danger`), `.tooltip`, `.toast` (with `.toast-app`, `.toast-summary`, `.toast-body`, `.toast-actions`). `.dock-tile`, `.dock-dot`. `.calendar-grid`, `.calendar-weekday`, `.calendar-day` (with `.today`, `.selected`), `.calendar-dot`. `.badge` (with `.highlight`). `.avatar` (with `.tint-0` to `.tint-7`). |
@@ -134,8 +135,8 @@ fallbacks.
 |---|---|
 | `prefers-color-scheme: dark` | The tokens take their dark values. |
 | `prefers-reduced-transparency: reduce` | Glass and frost turn solid and lose their blur, in both light and dark. |
-| `prefers-contrast: more` | Glass and frost turn solid and lose their blur, and paper and lines get a 1 px edge of the darkest ink, in both light and dark. Paper has no grain. |
-| `prefers-reduced-motion: reduce` | Controls do not press or fade, and overlays crossfade in place over 120 ms. |
+| `prefers-contrast: more` | Glass and frost turn solid and lose their blur, and paper and lines get a 1 px edge of the darkest ink, in both light and dark. Paper has no grain, the light stays at rest and a press does not tilt. |
+| `prefers-reduced-motion: reduce` | Controls do not press or fade, the light stays at rest, and overlays crossfade in place over 120 ms. |
 
 ## Sources
 
@@ -154,6 +155,18 @@ accent keeps its hue. Where it fills, it turns deeper and more saturated, and
 where it draws a ring or a border, it turns lighter. `drafts/dark-accent.html`
 is the page on which the original dark accent was chosen.
 
+## Where the sheets differ from the source
+
+- A press keeps the point pressed under the pointer. In `retblast/meniscus` a
+  fixed hit box surrounds the face that tilts. In CSS the face is the hit box,
+  and a corner that tilted away from the pointer would end the press.
+- In the dark, the light at the pointer is about half as strong as the light at
+  rest. White light takes contrast from white text, and at this strength a text
+  under the pointer reads as well as before.
+- The turn of a press needs the width of the control, which a sheet cannot
+  read. It fits a button of about 100 px and a row of about 280 px. Set
+  `--press-turn` on others: 960deg over the width in px, and 14deg at most.
+
 ## Limitations
 
 Standard CSS and zui's engine cannot express every part of `retblast/meniscus`
@@ -162,7 +175,6 @@ Standard CSS and zui's engine cannot express every part of `retblast/meniscus`
 - Dynamic backdrop WCAG contrast solving against live desktop imagery.
 - `meniscus_material_manager_v1` compositor optical stacking, bevel refraction
   and chromatic fringe.
-- Cursor-tracking pointer light and 3D projective tilt on interactive surfaces.
 - Concave Bézier folder-tab ear and popover-nub polygons.
 - Live velocity-carrying spring interrupts and multi-spring fluid caustic or
   pinch overlays.

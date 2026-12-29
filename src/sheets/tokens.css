@@ -155,6 +155,10 @@
   --pebble-raised-shadow: 0 1px 3px #182a3818;
   --pebble-hover-light: rgb(255 255 255 / 22%);
   --pebble-press-light: rgb(255 255 255 / 14%);
+  /* The same lights while the pointer carries them, right under a text. */
+  --pointer-hover-light: var(--pebble-hover-light);
+  --pointer-press-light: var(--pebble-press-light);
+  --pointer-glint: var(--droplet-glint);
   --pebble-selected-top: color-mix(in srgb, color-mix(in srgb, #eceef2 80%, var(--accent)) 25%, transparent);
   --pebble-selected-bottom: color-mix(in srgb, color-mix(in srgb, #eceef2 80%, var(--accent)) 32.1%, transparent);
   --pebble-raised-top: color-mix(in srgb, var(--glass-base) 24%, transparent);
@@ -382,6 +386,11 @@
     --pebble-raised-shadow: 0 1px 3px rgb(0 0 0 / 30%);
     --pebble-hover-light: rgb(255 255 255 / 12%);
     --pebble-press-light: rgb(255 255 255 / 8%);
+    /* White light takes contrast from white text, so these are no brighter
+       than the resting lights are behind the middle of a line. */
+    --pointer-hover-light: rgb(255 255 255 / 5.8%);
+    --pointer-press-light: rgb(255 255 255 / 3.8%);
+    --pointer-glint: rgb(255 255 255 / 4.9%);
     --pebble-selected-top: color-mix(in srgb, color-mix(in srgb, #222a33 80%, var(--accent-fill)) 50%, transparent);
     --pebble-selected-bottom: color-mix(in srgb, color-mix(in srgb, #222a33 80%, var(--accent-fill)) 59.1%, transparent);
     --pebble-raised-top: color-mix(in srgb, var(--glass-base) 32%, transparent);

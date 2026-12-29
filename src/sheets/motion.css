@@ -1,5 +1,38 @@
-/* Motion tokens, spring curves, hover fades, projective press recesses,
-   and overlay enter/exit helpers. Paper does not animate on its own. */
+/* Motion tokens, spring curves, hover fades, the light at the pointer,
+   projective press recesses, and overlay enter/exit helpers. Paper does not
+   animate on its own. */
+
+/* Where the light falls on a face: 0 at its left or top edge and 1 at the
+   other. It rests at the top left where no pointer carries it. */
+@property --light-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.3;
+}
+
+@property --light-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.1;
+}
+
+@keyframes meniscus-light-x {
+  from {
+    --light-x: 0;
+  }
+  to {
+    --light-x: 1;
+  }
+}
+
+@keyframes meniscus-light-y {
+  from {
+    --light-y: 0;
+  }
+  to {
+    --light-y: 1;
+  }
+}
 
 :root {
   --duration-micro: 90ms;
@@ -31,6 +64,25 @@
   --spring-liquid: spring(1 484 29.92 0);
   --spring-drag: spring(1 484 44 0);
   --spring-release: spring(1 199.25 11 5.5);
+
+  /* How deep a press goes, how far it turns a face to the left or right,
+     and how much deeper the end of the face goes that is pressed. The turn is
+     960deg over the width of the face in px, and 14deg at most. */
+  --press-depth: 4px;
+  --press-turn: 14deg;
+  --press-lean: 8px;
+}
+
+/* A label makes a button about 100px wide, and a row is about 280px. */
+:where(.pebble, .droplet, .tool):where(:not(.circle, .icon)) {
+  --press-turn: 10deg;
+  --press-lean: 16px;
+}
+
+:where(.row, .toggle-row, .well.interactive) {
+  --press-depth: 1.4px;
+  --press-turn: 3.4deg;
+  --press-lean: 16px;
 }
 
 /* Hover fill fades. */
@@ -113,7 +165,83 @@
   transform: perspective(180px) translateZ(-4px);
 }
 
-/* Disabled and passive elements never press. */
+/* The pointer carries the light over a face, and a press turns the face
+   about the pointer. The point pressed stays under the pointer, since a face
+   that moved out from under it would end the press. A press without a
+   pointer, as from the keyboard, goes down evenly. */
+@media (prefers-reduced-motion: no-preference) and (not (prefers-contrast: more)) {
+  .pebble:where(:not(:has(> .face))):hover,
+  .pebble:hover > .face,
+  .droplet:where(:not(:has(> .face))):hover,
+  .droplet:hover > .face,
+  .tool:where(:not(:has(> .face))):hover,
+  .tool:hover > .face,
+  .well.interactive:where(:not(:has(> .face))):hover,
+  .well.interactive:hover > .face,
+  .row:where(:not(:has(> .face))):hover,
+  .row:hover > .face,
+  .toggle-row:where(:not(:has(> .face))):hover,
+  .toggle-row:hover > .face,
+  .dock-tile:where(:not(:has(> .face))):hover,
+  .dock-tile:hover > .face,
+  .segment:hover,
+  .calendar-day:hover,
+  .panel.pressable:where(:hover):active {
+    animation: meniscus-light-x linear both, meniscus-light-y linear both;
+    animation-timeline: pointer(self x), pointer(self y);
+    --pebble-hover-light: var(--pointer-hover-light);
+    --pebble-press-light: var(--pointer-press-light);
+    --droplet-glint: var(--pointer-glint);
+  }
+
+  .pebble:where(:not(:has(> .face)):hover):active,
+  .pebble:where(:hover):active > .face,
+  .droplet:where(:not(:has(> .face)):hover):active,
+  .droplet:where(:hover):active > .face,
+  .tool:where(:not(:has(> .face)):hover):active,
+  .tool:where(:hover):active > .face,
+  .dock-tile:where(:not(:has(> .face)):hover):active,
+  .dock-tile:where(:hover):active > .face,
+  .segment:where(:hover):active,
+  .calendar-day:where(:hover):active,
+  .well.interactive:where(:not(:has(> .face)):hover):active,
+  .well.interactive:where(:hover):active > .face,
+  .row:where(:not(:has(> .face)):hover):active,
+  .row:where(:hover):active > .face,
+  .toggle-row:where(:not(:has(> .face)):hover):active,
+  .toggle-row:where(:hover):active > .face {
+    transform: translate(calc((var(--light-x) - 0.5) * 100%), calc((var(--light-y) - 0.5) * 100%))
+      perspective(180px)
+      translateZ(calc(-1 * max(var(--press-depth), abs(var(--light-x) - 0.5) * var(--press-lean) + abs(var(--light-y) - 0.5) * 8px)))
+      rotateX(calc((0.5 - var(--light-y)) * 14deg))
+      rotateY(calc((var(--light-x) - 0.5) * var(--press-turn)))
+      translate(calc((0.5 - var(--light-x)) * 100%), calc((0.5 - var(--light-y)) * 100%));
+  }
+}
+
+/* The light lies as bright on the second line of a row as on the first, so
+   the small inks there lighten with it. */
+@media (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference) and (not (prefers-contrast: more)) {
+  .row:hover :is(.type-secondary, .row-secondary, .row-trailing, .well-value),
+  .toggle-row:hover :is(.type-secondary, .row-secondary, .row-trailing, .well-value),
+  .well.interactive:hover :is(.type-secondary, .row-secondary, .row-trailing, .well-value) {
+    color: color-mix(in srgb, var(--ink-secondary) 90%, #ffffff);
+  }
+
+  .row:hover .type-tertiary,
+  .toggle-row:hover .type-tertiary,
+  .well.interactive:hover .type-tertiary {
+    color: color-mix(in srgb, var(--ink-tertiary) 90%, #ffffff);
+  }
+
+  .row:hover .type-accent,
+  .toggle-row:hover .type-accent,
+  .well.interactive:hover .type-accent {
+    color: color-mix(in srgb, var(--accent-ink) 85%, #ffffff);
+  }
+}
+
+/* Disabled and passive elements never press and take no light. */
 .pebble:disabled,
 .pebble[aria-disabled="true"],
 .pebble.passive,
@@ -163,6 +291,7 @@
 .dock-tile[aria-disabled="true"] > .face,
 .dock-tile.passive > .face {
   transform: none;
+  animation: none;
 }
 
 .panel.pressable {
@@ -172,6 +301,17 @@
 
 .panel.pressable:active {
   transform: perspective(180px) translateZ(-1.2px);
+}
+
+@media (prefers-reduced-motion: no-preference) and (not (prefers-contrast: more)) {
+  .panel.pressable:where(:hover):active {
+    transform: translate(calc((var(--light-x) - 0.5) * 100%), calc((var(--light-y) - 0.5) * 100%))
+      perspective(180px)
+      translateZ(calc(-1 * max(1.2px, (abs(var(--light-x) - 0.5) + abs(var(--light-y) - 0.5)) * 13px)))
+      rotateX(calc((0.5 - var(--light-y)) * 3.6deg))
+      rotateY(calc((var(--light-x) - 0.5) * 2.3deg))
+      translate(calc((0.5 - var(--light-x)) * 100%), calc((0.5 - var(--light-y)) * 100%));
+  }
 }
 
 .field {

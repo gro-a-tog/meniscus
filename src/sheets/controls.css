@@ -139,7 +139,7 @@
 .tool:hover > .face,
 .tool:focus-visible > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-hover-light), transparent 72%);
   box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
 }
 
@@ -148,7 +148,7 @@
 .tool:not(:has(> .face)):active,
 .tool:active > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-press-light), transparent 72%);
   box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
 }
 
@@ -221,7 +221,7 @@
 .pebble.primary:not(:has(> .face)):hover,
 .pebble.primary:hover > .face {
   background-image:
-    radial-gradient(ellipse at 32% 7%, var(--droplet-glint), transparent 45%),
+    radial-gradient(ellipse at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--droplet-glint), transparent 45%),
     var(--droplet-surface-image);
 }
 
@@ -406,14 +406,14 @@
 .well.interactive:hover > .face,
 .well.interactive:focus-visible > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-hover-light), transparent 72%);
   box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
 }
 
 .well.interactive:not(:has(> .face)):active,
 .well.interactive:active > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-press-light), transparent 72%);
   box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
 }
 
@@ -552,14 +552,14 @@
 .toggle-row:hover > .face,
 .toggle-row:focus-visible > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-hover-light), transparent 72%);
   box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
 }
 
 .toggle-row:not(:has(> .face)):active,
 .toggle-row:active > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-press-light), transparent 72%);
   box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
 }
 
@@ -623,13 +623,13 @@
 .segment:hover,
 .segment:focus-visible {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-hover-light), transparent 72%);
   box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
 }
 
 .segment:active {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-press-light), transparent 72%);
   box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
 }
 
@@ -658,7 +658,7 @@
 .row:not(.passive):not(:disabled):not([aria-disabled="true"]):not(:has(> .face)):hover,
 .row:not(.passive):not(:disabled):not([aria-disabled="true"]):hover > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-hover-light), transparent 72%);
   box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
 }
 
@@ -913,14 +913,14 @@
 .dock-tile:hover > .face,
 .dock-tile:focus-visible > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-hover-light), transparent 72%);
   box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
 }
 
 .dock-tile:not(:has(> .face)):active,
 .dock-tile:active > .face {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-press-light), transparent 72%);
   box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
 }
 
@@ -979,13 +979,13 @@
 .calendar-day:hover,
 .calendar-day:focus-visible {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-hover-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-hover-light), transparent 72%);
   box-shadow: var(--pebble-hover-shadow), var(--sea-glass-edge-shadow);
 }
 
 .calendar-day:active {
   background-color: transparent;
-  background-image: radial-gradient(ellipse 90% 110% at 30% 10%, var(--pebble-press-light), transparent 72%);
+  background-image: radial-gradient(ellipse 90% 110% at calc(var(--light-x) * 100%) calc(var(--light-y) * 100%), var(--pebble-press-light), transparent 72%);
   box-shadow: var(--pebble-press-shadow), var(--sea-glass-edge-shadow);
 }
 
