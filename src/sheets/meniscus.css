@@ -5,6 +5,7 @@
    sheet for a subset. Sheets keep this import order so tokens, motion,
    and materials are declared before type and controls. */
 
+@import "grain.css";
 @import "tokens.css";
 @import "motion.css";
 @import "materials.css";

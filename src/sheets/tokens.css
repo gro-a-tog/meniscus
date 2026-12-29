@@ -42,6 +42,7 @@
   --paper: var(--slate-face);
   --paper-fill:
     radial-gradient(ellipse 78% 66% at 30% 10%, var(--slate-sheen), transparent 72%),
+    var(--paper-grain),
     linear-gradient(180deg, var(--slate-top), var(--slate-bottom));
   --paper-edge: var(--slate-border);
   --paper-ink: var(--slate-ink);

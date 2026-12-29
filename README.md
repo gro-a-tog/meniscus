@@ -21,8 +21,8 @@ newer one. A program that takes meniscus also takes zui, as
   Utility glass is a wash for a sidebar or a list, laid on the window's
   glass with no second blur. Glass bars anchor header and footer chrome.
 - **Paper and River Slate.** Opaque surfaces for what you read or work in,
-  lifted by a shadow, with River Slate as the default paper, warm sand
-  (`.paper-sand`) and empty-state paper (`.paper-empty`).
+  lifted by a shadow, with River Slate and its mineral grain as the default
+  paper, warm sand (`.paper-sand`) and empty-state paper (`.paper-empty`).
 - **Pebble, droplet, widget and well.** Tactile raised/selected/toned
   `.pebble` buttons with nested `.face` highlights, `.droplet` primary
   actions, flush tinted `.widget` status stadium pills and raised sea-glass
@@ -117,6 +117,7 @@ the sheets it imports, such as `meniscus/tokens.css`.
 | Sheet | What it defines |
 |---|---|
 | `meniscus.css` | Imports the others, in the order below. |
+| `grain.css` | The grain of River Slate as `--paper-grain`, one tile for the light and one for the dark. `tools/grain.zig` writes this sheet. |
 | `tokens.css` | The colors (including River Slate and 8 accent presets), shadows, radii, spacing, fonts and type sizes as custom properties on `:root`, with dark values and solid fallbacks for reduced transparency and high contrast (in both light and dark). |
 | `motion.css` | Durations, easings, critically damped press/switch springs and the underdamped fluid slider spring as custom properties, fill fades, press feedback and overlay/loading keyframes. Under reduced motion nothing moves. |
 | `materials.css` | `.wallpaper`, `.glass`, `.glass-utility`, `.glass-bar`, `.line-start`, `.line-end`, `.line-top`, `.line-bottom`, `.paper`, `.paper-sand`, `.paper-empty`, `.well` (with `.interactive`, `.well-header`, `.well-title`, `.well-value`), `.frost` (with `.alert`), `.frost-see-through`, `.panel` (with `.pressable`), `.frost-dark`, `.scrim`, `.drag-rail`, `.drag-card`. |
@@ -133,7 +134,7 @@ fallbacks.
 |---|---|
 | `prefers-color-scheme: dark` | The tokens take their dark values. |
 | `prefers-reduced-transparency: reduce` | Glass and frost turn solid and lose their blur, in both light and dark. |
-| `prefers-contrast: more` | Glass and frost turn solid and lose their blur, and paper and lines get a 1 px edge of the darkest ink, in both light and dark. |
+| `prefers-contrast: more` | Glass and frost turn solid and lose their blur, and paper and lines get a 1 px edge of the darkest ink, in both light and dark. Paper has no grain. |
 | `prefers-reduced-motion: reduce` | Controls do not press or fade, and overlays crossfade in place over 120 ms. |
 
 ## Sources
@@ -162,7 +163,6 @@ Standard CSS and zui's engine cannot express every part of `retblast/meniscus`
 - `meniscus_material_manager_v1` compositor optical stacking, bevel refraction
   and chromatic fringe.
 - Cursor-tracking pointer light and 3D projective tilt on interactive surfaces.
-- Procedural River Slate mineral grain textures.
 - Concave Bézier folder-tab ear and popover-nub polygons.
 - Live velocity-carrying spring interrupts and multi-spring fluid caustic or
   pinch overlays.
@@ -172,7 +172,8 @@ Standard CSS and zui's engine cannot express every part of `retblast/meniscus`
 
 | Command | What it does |
 |---|---|
-| `zig build test` | Checks that the module embeds its sheets. Then it opens a window of zui's test harness with the whole sheet, in light, dark, reduced transparency, high contrast and reduced motion, and fails on any rule, declaration or at-rule that zui drops. The harness needs no display. |
+| `zig build test` | Checks that the module embeds its sheets. Then it opens a window of zui's test harness with the whole sheet, in light, dark, reduced transparency, high contrast and reduced motion, and fails on any rule, declaration or at-rule that zui drops. It also checks that `grain.css` holds the pixels that `tools/grain.zig` makes. The harness needs no display. |
+| `zig build grain` | Writes `src/sheets/grain.css` again. |
 
 The first run fetches zui. To test against your own checkout of it, add
 `--fork=../zui`.
